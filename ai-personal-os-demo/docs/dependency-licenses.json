@@ -1,0 +1,1058 @@
+[
+  {
+    "name": "@babel/helper-string-parser",
+    "version": "7.29.14",
+    "license": "MIT",
+    "repository": "https://github.com/babel/babel.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@babel/helper-validator-identifier",
+    "version": "7.29.7",
+    "license": "MIT",
+    "repository": "https://github.com/babel/babel.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@babel/parser",
+    "version": "7.29.14",
+    "license": "MIT",
+    "repository": "https://github.com/babel/babel.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@babel/types",
+    "version": "7.29.14",
+    "license": "MIT",
+    "repository": "https://github.com/babel/babel.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@css-render/plugin-bem",
+    "version": "0.15.14",
+    "license": "MIT",
+    "repository": "https://github.com/07akioni/css-render",
+    "noticeFiles": [],
+    "direct": false
+  },
+  {
+    "name": "@css-render/vue3-ssr",
+    "version": "0.15.14",
+    "license": "MIT",
+    "noticeFiles": [],
+    "direct": false
+  },
+  {
+    "name": "@emotion/hash",
+    "version": "0.8.0",
+    "license": "MIT",
+    "repository": "https://github.com/emotion-js/emotion/tree/master/packages/hash",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@esbuild/win32-x64",
+    "version": "0.28.2",
+    "license": "MIT",
+    "repository": "git+https://github.com/evanw/esbuild.git",
+    "noticeFiles": [],
+    "direct": false
+  },
+  {
+    "name": "@fontsource/inter",
+    "version": "5.3.0",
+    "license": "OFL-1.1",
+    "repository": "git+https://github.com/fontsource/font-files.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": true
+  },
+  {
+    "name": "@jridgewell/sourcemap-codec",
+    "version": "1.6.0",
+    "license": "MIT",
+    "repository": "git+https://github.com/jridgewell/sourcemaps.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@juggle/resize-observer",
+    "version": "3.4.0",
+    "license": "Apache-2.0",
+    "repository": "git+ssh://git@github.com/juggle/resize-observer.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@rolldown/pluginutils",
+    "version": "1.1.1",
+    "license": "MIT",
+    "repository": "git+https://github.com/rolldown/plugins.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@rollup/rollup-win32-x64-gnu",
+    "version": "4.68.7",
+    "license": "MIT",
+    "repository": "git+https://github.com/rollup/rollup.git",
+    "noticeFiles": [],
+    "direct": false
+  },
+  {
+    "name": "@rollup/rollup-win32-x64-msvc",
+    "version": "4.68.7",
+    "license": "MIT",
+    "repository": "git+https://github.com/rollup/rollup.git",
+    "noticeFiles": [],
+    "direct": false
+  },
+  {
+    "name": "@types/chai",
+    "version": "5.2.3",
+    "license": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@types/deep-eql",
+    "version": "4.0.2",
+    "license": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@types/estree",
+    "version": "1.0.10",
+    "license": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@types/lodash",
+    "version": "4.17.27",
+    "license": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@types/lodash-es",
+    "version": "4.17.12",
+    "license": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@vitejs/plugin-vue",
+    "version": "6.0.11",
+    "license": "MIT",
+    "repository": "git+https://github.com/vitejs/vite-plugin-vue.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": true
+  },
+  {
+    "name": "@vitest/expect",
+    "version": "3.2.7",
+    "license": "MIT",
+    "repository": "git+https://github.com/vitest-dev/vitest.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@vitest/mocker",
+    "version": "3.2.7",
+    "license": "MIT",
+    "repository": "git+https://github.com/vitest-dev/vitest.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@vitest/pretty-format",
+    "version": "3.2.7",
+    "license": "MIT",
+    "repository": "git+https://github.com/vitest-dev/vitest.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@vitest/runner",
+    "version": "3.2.7",
+    "license": "MIT",
+    "repository": "git+https://github.com/vitest-dev/vitest.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@vitest/snapshot",
+    "version": "3.2.7",
+    "license": "MIT",
+    "repository": "git+https://github.com/vitest-dev/vitest.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@vitest/spy",
+    "version": "3.2.7",
+    "license": "MIT",
+    "repository": "git+https://github.com/vitest-dev/vitest.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@vitest/utils",
+    "version": "3.2.7",
+    "license": "MIT",
+    "repository": "git+https://github.com/vitest-dev/vitest.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@volar/language-core",
+    "version": "2.4.30",
+    "license": "MIT",
+    "repository": "https://github.com/volarjs/volar.js.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@volar/language-service",
+    "version": "2.4.30",
+    "license": "MIT",
+    "repository": "https://github.com/volarjs/volar.js.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@volar/source-map",
+    "version": "2.4.30",
+    "license": "MIT",
+    "repository": "https://github.com/volarjs/volar.js.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@volar/typescript",
+    "version": "2.4.30",
+    "license": "MIT",
+    "repository": "https://github.com/volarjs/volar.js.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@vue/compiler-core",
+    "version": "3.5.45",
+    "license": "MIT",
+    "repository": "git+https://github.com/vuejs/core.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@vue/compiler-dom",
+    "version": "3.5.45",
+    "license": "MIT",
+    "repository": "git+https://github.com/vuejs/core.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@vue/compiler-sfc",
+    "version": "3.5.45",
+    "license": "MIT",
+    "repository": "git+https://github.com/vuejs/core.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@vue/compiler-ssr",
+    "version": "3.5.45",
+    "license": "MIT",
+    "repository": "git+https://github.com/vuejs/core.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@vue/devtools-api",
+    "version": "6.6.4",
+    "license": "MIT",
+    "repository": "https://github.com/vuejs/vue-devtools.git",
+    "noticeFiles": [],
+    "direct": false
+  },
+  {
+    "name": "@vue/language-core",
+    "version": "3.3.14",
+    "license": "MIT",
+    "repository": "https://github.com/vuejs/language-tools.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@vue/reactivity",
+    "version": "3.5.45",
+    "license": "MIT",
+    "repository": "git+https://github.com/vuejs/core.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@vue/runtime-core",
+    "version": "3.5.45",
+    "license": "MIT",
+    "repository": "git+https://github.com/vuejs/core.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@vue/runtime-dom",
+    "version": "3.5.45",
+    "license": "MIT",
+    "repository": "git+https://github.com/vuejs/core.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@vue/server-renderer",
+    "version": "3.5.45",
+    "license": "MIT",
+    "repository": "git+https://github.com/vuejs/core.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@vue/shared",
+    "version": "3.5.45",
+    "license": "MIT",
+    "repository": "git+https://github.com/vuejs/core.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "alien-signals",
+    "version": "3.2.1",
+    "license": "MIT",
+    "repository": "git+https://github.com/stackblitz/alien-signals.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "assertion-error",
+    "version": "2.0.1",
+    "license": "MIT",
+    "repository": "git@github.com:chaijs/assertion-error.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "async-validator",
+    "version": "4.2.5",
+    "license": "MIT",
+    "repository": "git@github.com:yiminghe/async-validator.git",
+    "noticeFiles": [
+      "LICENSE.md"
+    ],
+    "direct": false
+  },
+  {
+    "name": "cac",
+    "version": "6.7.14",
+    "license": "MIT",
+    "repository": "egoist/cac",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "chai",
+    "version": "5.3.3",
+    "license": "MIT",
+    "repository": "https://github.com/chaijs/chai",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "check-error",
+    "version": "2.1.3",
+    "license": "MIT",
+    "repository": "git+ssh://git@github.com/chaijs/check-error.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "css-render",
+    "version": "0.15.14",
+    "license": "MIT",
+    "repository": "https://github.com/07akioni/css-render",
+    "noticeFiles": [],
+    "direct": false
+  },
+  {
+    "name": "csstype",
+    "version": "3.2.4",
+    "license": "MIT",
+    "repository": "https://github.com/frenic/csstype",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "date-fns",
+    "version": "4.4.0",
+    "license": "MIT",
+    "repository": "https://github.com/date-fns/date-fns",
+    "noticeFiles": [
+      "LICENSE.md"
+    ],
+    "direct": false
+  },
+  {
+    "name": "date-fns-tz",
+    "version": "3.2.0",
+    "license": "MIT",
+    "repository": "https://github.com/marnusw/date-fns-tz",
+    "noticeFiles": [
+      "LICENSE.md"
+    ],
+    "direct": false
+  },
+  {
+    "name": "debug",
+    "version": "4.4.3",
+    "license": "MIT",
+    "repository": "git://github.com/debug-js/debug.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "deep-eql",
+    "version": "5.0.2",
+    "license": "MIT",
+    "repository": "git@github.com:chaijs/deep-eql.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "entities",
+    "version": "7.0.1",
+    "license": "BSD-2-Clause",
+    "repository": "https://github.com/fb55/entities.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "es-module-lexer",
+    "version": "1.7.0",
+    "license": "MIT",
+    "repository": "git+https://github.com/guybedford/es-module-lexer.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "esbuild",
+    "version": "0.28.2",
+    "license": "MIT",
+    "repository": "git+https://github.com/evanw/esbuild.git",
+    "noticeFiles": [
+      "LICENSE.md"
+    ],
+    "direct": false
+  },
+  {
+    "name": "estree-walker",
+    "version": "3.0.3",
+    "license": "MIT",
+    "repository": "https://github.com/Rich-Harris/estree-walker",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "evtd",
+    "version": "0.2.4",
+    "license": "MIT",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "expect-type",
+    "version": "1.4.0",
+    "license": "Apache-2.0",
+    "repository": "https://github.com/mmkal/expect-type.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "fdir",
+    "version": "6.5.0",
+    "license": "MIT",
+    "repository": "git+https://github.com/thecodrr/fdir.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "highlight.js",
+    "version": "11.12.0",
+    "license": "BSD-3-Clause",
+    "repository": "git://github.com/highlightjs/highlight.js.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "js-tokens",
+    "version": "9.0.1",
+    "license": "MIT",
+    "repository": "lydell/js-tokens",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "lodash",
+    "version": "4.18.1",
+    "license": "MIT",
+    "repository": "lodash/lodash",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "lodash-es",
+    "version": "4.18.1",
+    "license": "MIT",
+    "repository": "lodash/lodash",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "loupe",
+    "version": "3.2.1",
+    "license": "MIT",
+    "repository": "https://github.com/chaijs/loupe",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "lucide-vue-next",
+    "version": "0.468.0",
+    "license": "ISC",
+    "repository": "https://github.com/lucide-icons/lucide.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": true
+  },
+  {
+    "name": "magic-string",
+    "version": "0.30.21",
+    "license": "MIT",
+    "repository": "git+https://github.com/Rich-Harris/magic-string.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "ms",
+    "version": "2.1.3",
+    "license": "MIT",
+    "repository": "vercel/ms",
+    "noticeFiles": [
+      "license.md"
+    ],
+    "direct": false
+  },
+  {
+    "name": "muggle-string",
+    "version": "0.4.1",
+    "license": "MIT",
+    "repository": "https://github.com/johnsoncodehk/muggle-string.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "naive-ui",
+    "version": "2.45.3",
+    "license": "MIT",
+    "repository": "https://github.com/tusen-ai/naive-ui",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": true
+  },
+  {
+    "name": "nanoid",
+    "version": "3.3.20",
+    "license": "MIT",
+    "repository": "ai/nanoid",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "path-browserify",
+    "version": "1.0.1",
+    "license": "MIT",
+    "repository": "git://github.com/browserify/path-browserify.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "pathe",
+    "version": "2.0.3",
+    "license": "MIT",
+    "repository": "unjs/pathe",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "pathval",
+    "version": "2.0.1",
+    "license": "MIT",
+    "repository": "git+ssh://git@github.com/chaijs/pathval.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "picocolors",
+    "version": "1.1.1",
+    "license": "ISC",
+    "repository": "alexeyraspopov/picocolors",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "picomatch",
+    "version": "4.0.7",
+    "license": "MIT",
+    "repository": "micromatch/picomatch",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "postcss",
+    "version": "8.5.33",
+    "license": "MIT",
+    "repository": "postcss/postcss",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "rollup",
+    "version": "4.68.7",
+    "license": "MIT",
+    "repository": "git+https://github.com/rollup/rollup.git",
+    "noticeFiles": [
+      "LICENSE.md"
+    ],
+    "direct": false
+  },
+  {
+    "name": "seemly",
+    "version": "0.3.10",
+    "license": "MIT",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "siginfo",
+    "version": "2.0.0",
+    "license": "ISC",
+    "repository": "git+https://github.com/emilbayes/siginfo.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "source-map-js",
+    "version": "1.2.2",
+    "license": "BSD-3-Clause",
+    "repository": "7rulnik/source-map-js",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "stackback",
+    "version": "0.0.2",
+    "license": "MIT",
+    "repository": "git://github.com/shtylman/node-stackback.git",
+    "noticeFiles": [],
+    "direct": false
+  },
+  {
+    "name": "std-env",
+    "version": "3.10.0",
+    "license": "MIT",
+    "repository": "unjs/std-env",
+    "noticeFiles": [
+      "LICENCE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "strip-literal",
+    "version": "3.1.0",
+    "license": "MIT",
+    "repository": "git+https://github.com/antfu/strip-literal.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "tinybench",
+    "version": "2.9.0",
+    "license": "MIT",
+    "repository": "tinylibs/tinybench",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "tinyexec",
+    "version": "0.3.2",
+    "license": "MIT",
+    "repository": "git+https://github.com/tinylibs/tinyexec.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "tinyglobby",
+    "version": "0.2.17",
+    "license": "MIT",
+    "repository": "git+https://github.com/SuperchupuDev/tinyglobby.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "tinypool",
+    "version": "1.1.1",
+    "license": "MIT",
+    "repository": "https://github.com/tinylibs/tinypool.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "tinyrainbow",
+    "version": "2.0.0",
+    "license": "MIT",
+    "repository": "git+https://github.com/tinylibs/tinyrainbow.git",
+    "noticeFiles": [
+      "LICENCE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "tinyspy",
+    "version": "4.0.6",
+    "license": "MIT",
+    "repository": "git+https://github.com/tinylibs/tinyspy.git",
+    "noticeFiles": [
+      "LICENCE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "treemate",
+    "version": "0.3.11",
+    "license": "MIT",
+    "repository": "git+https://github.com/07akioni/treemate.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "typescript",
+    "version": "5.9.3",
+    "license": "Apache-2.0",
+    "repository": "https://github.com/microsoft/TypeScript.git",
+    "noticeFiles": [
+      "LICENSE.txt"
+    ],
+    "direct": true
+  },
+  {
+    "name": "vdirs",
+    "version": "0.1.8",
+    "license": "MIT",
+    "noticeFiles": [],
+    "direct": false
+  },
+  {
+    "name": "vite",
+    "version": "7.3.8",
+    "license": "MIT",
+    "repository": "git+https://github.com/vitejs/vite.git",
+    "noticeFiles": [
+      "LICENSE.md"
+    ],
+    "direct": true
+  },
+  {
+    "name": "vite-node",
+    "version": "3.2.4",
+    "license": "MIT",
+    "repository": "git+https://github.com/vitest-dev/vitest.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "vitest",
+    "version": "3.2.7",
+    "license": "MIT",
+    "repository": "git+https://github.com/vitest-dev/vitest.git",
+    "noticeFiles": [
+      "LICENSE.md"
+    ],
+    "direct": true
+  },
+  {
+    "name": "vooks",
+    "version": "0.2.12",
+    "license": "MIT",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "vscode-jsonrpc",
+    "version": "10.0.0",
+    "license": "MIT",
+    "repository": "https://github.com/Microsoft/vscode-languageserver-node.git",
+    "noticeFiles": [
+      "License.txt"
+    ],
+    "direct": false
+  },
+  {
+    "name": "vscode-languageserver-protocol",
+    "version": "3.18.5",
+    "license": "MIT",
+    "repository": "https://github.com/Microsoft/vscode-languageserver-node.git",
+    "noticeFiles": [
+      "License.txt"
+    ],
+    "direct": false
+  },
+  {
+    "name": "vscode-languageserver-textdocument",
+    "version": "1.0.16",
+    "license": "MIT",
+    "repository": "https://github.com/Microsoft/vscode-languageserver-node.git",
+    "noticeFiles": [
+      "License.txt"
+    ],
+    "direct": false
+  },
+  {
+    "name": "vscode-languageserver-types",
+    "version": "3.18.5",
+    "license": "MIT",
+    "repository": "https://github.com/Microsoft/vscode-languageserver-node.git",
+    "noticeFiles": [
+      "License.txt"
+    ],
+    "direct": false
+  },
+  {
+    "name": "vscode-uri",
+    "version": "3.2.0",
+    "license": "MIT",
+    "repository": "git+https://github.com/microsoft/vscode-uri.git",
+    "noticeFiles": [
+      "LICENSE.md"
+    ],
+    "direct": false
+  },
+  {
+    "name": "vue",
+    "version": "3.5.45",
+    "license": "MIT",
+    "repository": "git+https://github.com/vuejs/core.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": true
+  },
+  {
+    "name": "vue-router",
+    "version": "4.6.5",
+    "license": "MIT",
+    "repository": "git+https://github.com/vuejs/router.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": true
+  },
+  {
+    "name": "vue-tsc",
+    "version": "3.3.14",
+    "license": "MIT",
+    "repository": "https://github.com/vuejs/language-tools.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": true
+  },
+  {
+    "name": "vueuc",
+    "version": "0.4.66",
+    "license": "MIT",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "why-is-node-running",
+    "version": "2.3.0",
+    "license": "MIT",
+    "repository": "https://github.com/mafintosh/why-is-node-running.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  }
+]

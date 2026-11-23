@@ -1,0 +1,729 @@
+{
+  "sha": "ec6a3436b63efae8e1e10b85b4b08d4aba79b775",
+  "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/ec6a3436b63efae8e1e10b85b4b08d4aba79b775",
+  "tree": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94c89d437c039b4cc06b296d4245d4bca051ae64",
+      "size": 247,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/94c89d437c039b4cc06b296d4245d4bca051ae64"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "size": 11358,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59ecc885049c8d3f455e1e9ef4089d34a788606f",
+      "size": 7149,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/59ecc885049c8d3f455e1e9ef4089d34a788606f"
+    },
+    {
+      "path": "build.gradle.kts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "effc58ae98187d761c43ea6a0404fba74906e381",
+      "size": 2870,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/effc58ae98187d761c43ea6a0404fba74906e381"
+    },
+    {
+      "path": "gradle.properties",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b06b9b977f1aabc94c4cfcab8144c70e762f787",
+      "size": 207,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/9b06b9b977f1aabc94c4cfcab8144c70e762f787"
+    },
+    {
+      "path": "gradle",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d64175b05c776c83f09397bc1718970faf6a763b",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/d64175b05c776c83f09397bc1718970faf6a763b"
+    },
+    {
+      "path": "gradle/wrapper",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "327d8a0d56fdea3e13485107258bfb2b2d769da8",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/327d8a0d56fdea3e13485107258bfb2b2d769da8"
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.jar",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8bdaf60c75ab801e22807dde59e12a8735a34077",
+      "size": 45457,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/8bdaf60c75ab801e22807dde59e12a8735a34077"
+    },
+    {
+      "path": "gradle/wrapper/gradle-wrapper.properties",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b70ef057aaf5a7052f0a761f0b61ee7a7721f254",
+      "size": 303,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/b70ef057aaf5a7052f0a761f0b61ee7a7721f254"
+    },
+    {
+      "path": "gradlew",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "1936a90f12bd9a5fc5ce4a79b1707331e748b99c",
+      "size": 8730,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/1936a90f12bd9a5fc5ce4a79b1707331e748b99c"
+    },
+    {
+      "path": "gradlew.bat",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3c530e6df306d62ff397e895635f7daa9e979a3",
+      "size": 2845,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/a3c530e6df306d62ff397e895635f7daa9e979a3"
+    },
+    {
+      "path": "jitpack.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0d2609dcd63b9e8bad8262904cf5818f343c711",
+      "size": 281,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/e0d2609dcd63b9e8bad8262904cf5818f343c711"
+    },
+    {
+      "path": "settings.gradle.kts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c93260ceddde6d24f00b8d652d6193a0baa5f97",
+      "size": 518,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/3c93260ceddde6d24f00b8d652d6193a0baa5f97"
+    },
+    {
+      "path": "src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "084c4ffd82217188dee9cd6e494b0b7157805952",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/084c4ffd82217188dee9cd6e494b0b7157805952"
+    },
+    {
+      "path": "src/androidMain",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5fa1fefbe4367935907ff133258e5c966790ef30",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/5fa1fefbe4367935907ff133258e5c966790ef30"
+    },
+    {
+      "path": "src/androidMain/kotlin",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "72d69dc57f946b2cc94f7e51bc2c817a0c9fc6ec",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/72d69dc57f946b2cc94f7e51bc2c817a0c9fc6ec"
+    },
+    {
+      "path": "src/androidMain/kotlin/com",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7c67614a3b1d93a5c932e1c8153b9d44e46d61f4",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/7c67614a3b1d93a5c932e1c8153b9d44e46d61f4"
+    },
+    {
+      "path": "src/androidMain/kotlin/com/haooz",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "15937a8c58881ae6b5cffc86c62f9abdc6fd6547",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/15937a8c58881ae6b5cffc86c62f9abdc6fd6547"
+    },
+    {
+      "path": "src/androidMain/kotlin/com/haooz/softglass",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f0516727e742d3b62778ecc45167ec839368ddc1",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/f0516727e742d3b62778ecc45167ec839368ddc1"
+    },
+    {
+      "path": "src/androidMain/kotlin/com/haooz/softglass/internal",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6a0039103cb2fd45d7ccee21e1b6d799dcdd8741",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/6a0039103cb2fd45d7ccee21e1b6d799dcdd8741"
+    },
+    {
+      "path": "src/androidMain/kotlin/com/haooz/softglass/internal/GlassRenderEffect.android.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "968b57c768161ea91836f39378cc07b0f987c757",
+      "size": 1623,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/968b57c768161ea91836f39378cc07b0f987c757"
+    },
+    {
+      "path": "src/androidMain/kotlin/com/haooz/softglass/internal/PaintBlur.android.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7ba253ad10911749940a8e8cc77d1033298b7d4",
+      "size": 521,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/a7ba253ad10911749940a8e8cc77d1033298b7d4"
+    },
+    {
+      "path": "src/androidMain/kotlin/com/haooz/softglass/platform",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ba90d2a89dfa2521b59f80d82480bf75693154ba",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/ba90d2a89dfa2521b59f80d82480bf75693154ba"
+    },
+    {
+      "path": "src/androidMain/kotlin/com/haooz/softglass/platform/GlassCapabilities.android.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70fe1d31b1e3b1f9ae5f35a310c9a4586b51b457",
+      "size": 567,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/70fe1d31b1e3b1f9ae5f35a310c9a4586b51b457"
+    },
+    {
+      "path": "src/androidMain/kotlin/com/haooz/softglass/platform/GlassShaderProgram.android.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8c374c9c1b85cc68f647e8513acec996e58d2aa",
+      "size": 2620,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/d8c374c9c1b85cc68f647e8513acec996e58d2aa"
+    },
+    {
+      "path": "src/androidMain/kotlin/com/haooz/softglass/platform/RuntimeShader.android.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba593ff682caf6fdd928617817ff6eb56ad97276",
+      "size": 2978,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/ba593ff682caf6fdd928617817ff6eb56ad97276"
+    },
+    {
+      "path": "src/commonMain",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0d2461250f574a20c331369e38f67bee21a82bb1",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/0d2461250f574a20c331369e38f67bee21a82bb1"
+    },
+    {
+      "path": "src/commonMain/kotlin",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "64b1c0864ac6c33e32c6520d9091709ec092d1a8",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/64b1c0864ac6c33e32c6520d9091709ec092d1a8"
+    },
+    {
+      "path": "src/commonMain/kotlin/com",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6e920447fbd76f648d683d8e38aabb4ca7a6d462",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/6e920447fbd76f648d683d8e38aabb4ca7a6d462"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "63829b00cea8283c2ae10a9d96b3ecc54fa55f80",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/63829b00cea8283c2ae10a9d96b3ecc54fa55f80"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3f9d14dbb0c53138d6bb8e99b3d440a90e41a062",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/3f9d14dbb0c53138d6bb8e99b3d440a90e41a062"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/GlassMaterialLevel.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "396e0a8a704f593736b387d92b09a606e21c4a01",
+      "size": 1787,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/396e0a8a704f593736b387d92b09a606e21c4a01"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/GlassSpec.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "040f2d8a514434240553450c1396f94bf9f7d94f",
+      "size": 1307,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/040f2d8a514434240553450c1396f94bf9f7d94f"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/GlassToken.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b48edbdde87286411e8d6806b2029c8a1f63246",
+      "size": 3803,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/4b48edbdde87286411e8d6806b2029c8a1f63246"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/SoftGlassTheme.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82657f5eb444e37976f85036f67d9f9d981ee789",
+      "size": 3237,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/82657f5eb444e37976f85036f67d9f9d981ee789"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/backdrop",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a43d84ea27621a81897c5f074409e4b4ae3ab1e5",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/a43d84ea27621a81897c5f074409e4b4ae3ab1e5"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/backdrop/DrawBackdrop.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08830497167873556c721ebba897b778aa603cd1",
+      "size": 11397,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/08830497167873556c721ebba897b778aa603cd1"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/backdrop/GlassBackdrop.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9515739e0234388958048118228e965f26d6c32f",
+      "size": 546,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/9515739e0234388958048118228e965f26d6c32f"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/backdrop/GlassEffectScope.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3d12bb17aeb612a1345c0637fa05d928627d075",
+      "size": 2083,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/b3d12bb17aeb612a1345c0637fa05d928627d075"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/backdrop/backdrops",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "33e6690e489bcc6cd62777a19af24e1cdb998529",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/33e6690e489bcc6cd62777a19af24e1cdb998529"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/backdrop/backdrops/CanvasBackdrop.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e95dbb58d6bfdbbcbc3817d161e3af1569f2416",
+      "size": 917,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/6e95dbb58d6bfdbbcbc3817d161e3af1569f2416"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/backdrop/backdrops/CombinedBackdrop.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b8ff535ee094374da41a3199ef92d4179509ba7",
+      "size": 3402,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/4b8ff535ee094374da41a3199ef92d4179509ba7"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/backdrop/backdrops/EmptyBackdrop.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a86590a06283ec653cd1c91dc85fe0cfbdeca6aa",
+      "size": 738,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/a86590a06283ec653cd1c91dc85fe0cfbdeca6aa"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/backdrop/backdrops/LayerBackdrop.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cda723fc67541caf96a0ce1f208dd32a9bc3f7da",
+      "size": 3897,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/cda723fc67541caf96a0ce1f208dd32a9bc3f7da"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/backdrop/backdrops/LayerBackdropModifier.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6090fd44959a53a5dfc1ad1dd0415e5de4cd623",
+      "size": 5482,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/d6090fd44959a53a5dfc1ad1dd0415e5de4cd623"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/backdrop/effects",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "719c987cacb1b813eb77a62e3333af1c0e721e30",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/719c987cacb1b813eb77a62e3333af1c0e721e30"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/backdrop/effects/Blur.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dbbeb8eba28a8c3ec8c62b81df28633b93b38bea",
+      "size": 655,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/dbbeb8eba28a8c3ec8c62b81df28633b93b38bea"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/backdrop/effects/ColorControls.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "579c2bcbd6b8451120860910ae07485ac267a076",
+      "size": 871,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/579c2bcbd6b8451120860910ae07485ac267a076"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/backdrop/effects/RuntimeShaderEffect.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be07b64e263edb85dfb0a5d595c7616b6bc6aef4",
+      "size": 702,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/be07b64e263edb85dfb0a5d595c7616b6bc6aef4"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/backdrop/shadow",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f92be3f81ef49e0b74bf84d2ab7959d9408fc630",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/f92be3f81ef49e0b74bf84d2ab7959d9408fc630"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/backdrop/shadow/Shadow.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85d09b30959b2e9286207b531d731bd3a2707fc1",
+      "size": 977,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/85d09b30959b2e9286207b531d731bd3a2707fc1"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/backdrop/shadow/ShadowModifier.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "55a31e3e6a2977e6634d0025658fb78ef4baec68",
+      "size": 6293,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/55a31e3e6a2977e6634d0025658fb78ef4baec68"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/glass",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f2a1b9912f27ad27eda5432c133ebe1f875d96f2",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/f2a1b9912f27ad27eda5432c133ebe1f875d96f2"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/glass/GlassFill.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7883fdf508e38dc751b17a6df8049474b10b7fc4",
+      "size": 1165,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/7883fdf508e38dc751b17a6df8049474b10b7fc4"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/glass/GlassShaderCommon.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd9c47d0623a0719054abc0284716e258a81eb58",
+      "size": 4548,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/fd9c47d0623a0719054abc0284716e258a81eb58"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/glass/GlassTone.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23a93abc1ced334f8c3858626a0e59986ae37f81",
+      "size": 2193,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/23a93abc1ced334f8c3858626a0e59986ae37f81"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/glass/SoftGlassBackdrop.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e806b3e8c9495a35c321c7f09adccf27f1e563bc",
+      "size": 8530,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/e806b3e8c9495a35c321c7f09adccf27f1e563bc"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/glass/SoftGlassBodyShader.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a6ece800162370802d49e4dbd4f161610dbedfe",
+      "size": 8062,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/1a6ece800162370802d49e4dbd4f161610dbedfe"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/glass/SoftGlassLive.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30d397a71329414d01c83ba4f22f0aca275adc81",
+      "size": 5710,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/30d397a71329414d01c83ba4f22f0aca275adc81"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/glass/SoftGlassLiveShader.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72378c134b64391fdfdd1dd51d9298f54f7e6f85",
+      "size": 8808,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/72378c134b64391fdfdd1dd51d9298f54f7e6f85"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/glass/SoftGlassPanel.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4f2e9c4ae867a3c430b5c9b693c1807926cb6e8",
+      "size": 8941,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/f4f2e9c4ae867a3c430b5c9b693c1807926cb6e8"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/glass/SoftGlassStyle.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "802bb07dac51c5e96b044a04ee4a1d962bc872f3",
+      "size": 3835,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/802bb07dac51c5e96b044a04ee4a1d962bc872f3"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/internal",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ccd7d1877db8a2cf04fb45c8f690b1bf4742b4d8",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/ccd7d1877db8a2cf04fb45c8f690b1bf4742b4d8"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/internal/ColorMatrixOps.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8ecc1a34fad5dfbfe7f1b12d43f86d7746b2ef9",
+      "size": 708,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/c8ecc1a34fad5dfbfe7f1b12d43f86d7746b2ef9"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/internal/GlassRenderEffect.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f2108eee899ee13c31363cbf0760d8bba34a7bc",
+      "size": 521,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/1f2108eee899ee13c31363cbf0760d8bba34a7bc"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/internal/InverseLayerScope.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "811319cb40b6901d45d7c9f6306aec6a3a464160",
+      "size": 4585,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/811319cb40b6901d45d7c9f6306aec6a3a464160"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/internal/LayerRecorder.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3985edf445c9dc7c4e2e9e073a4a429b0ba2e06e",
+      "size": 916,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/3985edf445c9dc7c4e2e9e073a4a429b0ba2e06e"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/internal/PaintBlur.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "becebbd995b1e4b60ca85d3b917d4dcf3dba8559",
+      "size": 215,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/becebbd995b1e4b60ca85d3b917d4dcf3dba8559"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/internal/ShapeProvider.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "354073762977e481e988ebe200b784f57e7991f2",
+      "size": 1575,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/354073762977e481e988ebe200b784f57e7991f2"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/platform",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "31c2a76cf08d1bf3453735a60f2df694fc469859",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/31c2a76cf08d1bf3453735a60f2df694fc469859"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/platform/GlassCapabilities.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8210dfdbe62365ba536395fd712993f7b467680",
+      "size": 580,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/e8210dfdbe62365ba536395fd712993f7b467680"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/platform/GlassShaderProgram.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96384c20c1e296e571b0f413c960ca2595b44e8c",
+      "size": 1040,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/96384c20c1e296e571b0f413c960ca2595b44e8c"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/platform/RuntimeShader.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "adda24186cfe481ef3f4b4fa2195da7079a4b1b0",
+      "size": 1395,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/adda24186cfe481ef3f4b4fa2195da7079a4b1b0"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/platform/UniformCache.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c99b0069cd8d70979c63b4089e4cd298410c95b",
+      "size": 4402,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/6c99b0069cd8d70979c63b4089e4cd298410c95b"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/shape",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a9db59a570e12412c96343585b6cedb611647900",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/a9db59a570e12412c96343585b6cedb611647900"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/shape/Continuity.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ce041568067446a3acb8e669335994916a221f9",
+      "size": 5083,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/2ce041568067446a3acb8e669335994916a221f9"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/shape/ContinuousShape.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f33a66df600ae801a3b7eadcfd88b318b2a5ef9b",
+      "size": 6834,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/f33a66df600ae801a3b7eadcfd88b318b2a5ef9b"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/shape/G2Continuity.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7445183287b2b53d18150ea7dd1f2b4397bfda92",
+      "size": 14915,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/7445183287b2b53d18150ea7dd1f2b4397bfda92"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/shape/G2Profile.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e3c34a2672e39b47d9c2d0ab7c127dee088f70d",
+      "size": 4400,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/9e3c34a2672e39b47d9c2d0ab7c127dee088f70d"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/shape/PathSegments.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e375c522de9bf838f0397f6690023e5408166746",
+      "size": 4645,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/e375c522de9bf838f0397f6690023e5408166746"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/shape/SdfG2Corner.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b29475772836493c2c1840c731fe4e9c84d13a9b",
+      "size": 1525,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/b29475772836493c2c1840c731fe4e9c84d13a9b"
+    },
+    {
+      "path": "src/commonMain/kotlin/com/haooz/softglass/shape/ShapeModifiers.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9115a021ccb408955c2ef8afb0d5e9d51ad928bf",
+      "size": 4154,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/9115a021ccb408955c2ef8afb0d5e9d51ad928bf"
+    },
+    {
+      "path": "src/skikoMain",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9ccccd04db6c1847a14b7a9c87143a9470cfd20f",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/9ccccd04db6c1847a14b7a9c87143a9470cfd20f"
+    },
+    {
+      "path": "src/skikoMain/kotlin",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a68cc0c19f8e620c5cbc3f2cc19a8fdfe449c4bb",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/a68cc0c19f8e620c5cbc3f2cc19a8fdfe449c4bb"
+    },
+    {
+      "path": "src/skikoMain/kotlin/com",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f7b9d21ca26083f6c8262308851fae3c1213e55c",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/f7b9d21ca26083f6c8262308851fae3c1213e55c"
+    },
+    {
+      "path": "src/skikoMain/kotlin/com/haooz",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8e8baaa3ccdb0e1af079467308960e211b5f0213",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/8e8baaa3ccdb0e1af079467308960e211b5f0213"
+    },
+    {
+      "path": "src/skikoMain/kotlin/com/haooz/softglass",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c232c65031f8683aa34a0350f69774c09ff9a445",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/c232c65031f8683aa34a0350f69774c09ff9a445"
+    },
+    {
+      "path": "src/skikoMain/kotlin/com/haooz/softglass/internal",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "49777241e8c913b1d84554c72c3590d5b7cc6820",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/49777241e8c913b1d84554c72c3590d5b7cc6820"
+    },
+    {
+      "path": "src/skikoMain/kotlin/com/haooz/softglass/internal/GlassRenderEffect.skiko.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "449387fda864f575d07e0538b8b2daeb0fb764d5",
+      "size": 1201,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/449387fda864f575d07e0538b8b2daeb0fb764d5"
+    },
+    {
+      "path": "src/skikoMain/kotlin/com/haooz/softglass/internal/PaintBlur.skiko.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c85cf1b5e0d58853bfed1738ff69e875e10abf89",
+      "size": 373,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/c85cf1b5e0d58853bfed1738ff69e875e10abf89"
+    },
+    {
+      "path": "src/skikoMain/kotlin/com/haooz/softglass/platform",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "36ee8f1dfd2642c53cea0e8249acee3013cfed3b",
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/trees/36ee8f1dfd2642c53cea0e8249acee3013cfed3b"
+    },
+    {
+      "path": "src/skikoMain/kotlin/com/haooz/softglass/platform/GlassCapabilities.skiko.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79fb262d99b1655b71a9bfc28c3fcebfd6efbc7b",
+      "size": 261,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/79fb262d99b1655b71a9bfc28c3fcebfd6efbc7b"
+    },
+    {
+      "path": "src/skikoMain/kotlin/com/haooz/softglass/platform/GlassShaderProgram.skiko.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b69d1a8a805f20f42fe8b08ac7adbb08e264392f",
+      "size": 2560,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/b69d1a8a805f20f42fe8b08ac7adbb08e264392f"
+    },
+    {
+      "path": "src/skikoMain/kotlin/com/haooz/softglass/platform/RuntimeShader.skiko.kt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8dab6e6e8f7614312983d68eeec22c851d40529a",
+      "size": 3147,
+      "url": "https://api.github.com/repos/HaoZai000/SoftGlass/git/blobs/8dab6e6e8f7614312983d68eeec22c851d40529a"
+    }
+  ],
+  "truncated": false
+}

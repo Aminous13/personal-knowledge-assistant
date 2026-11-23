@@ -1,0 +1,147 @@
+[data-deadline="overdue"] {
+  --deadline-accent: #ff8994;
+  --deadline-ink: #ffccd1;
+  --deadline-fill: #ab45524a;
+}
+[data-deadline="today"] {
+  --deadline-accent: #ffc474;
+  --deadline-ink: #ffdfad;
+  --deadline-fill: #b57b3442;
+}
+[data-deadline="tomorrow"] {
+  --deadline-ink: #f2d7b6;
+  --deadline-fill: #aa825826;
+}
+.deadline-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--deadline-fill);
+  color: var(--deadline-ink);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+[data-deadline="tomorrow"] .deadline-badge { font-weight: 500; }
+.ka-tasks-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  width: fit-content;
+  min-height: 30px;
+  margin-bottom: 4px;
+  color: #c3d7f8;
+  font-size: 12px;
+}
+.ka-tasks-back:hover, .ka-tasks-back:focus-visible { color: #fff; }
+.task-row[data-deadline], .ka-reminder-list li[data-deadline] { position: relative; }
+.task-row[data-deadline]::before, .ka-reminder-list li[data-deadline]::before {
+  position: absolute;
+  inset: 9px auto 9px 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--deadline-accent, transparent);
+  content: '';
+  pointer-events: none;
+}
+.ka-reminder-list li[data-deadline] { padding-left: 10px; }
+.ka-reminder-task small { gap: 7px; }
+.ka-reminder-task .deadline-badge { font-size: 10px; }
+.deadline-focus + .deadline-remainder { border-top: 1px solid #d2e4fd24; }
+.deadline-focus-title {
+  margin: 0;
+  padding: 12px 16px 6px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #edf4ff;
+  font-size: 14px;
+  font-weight: 650;
+}
+.deadline-focus-title svg { color: #ffc474; flex: none; }
+.deadline-focus-title small { color: var(--muted); font-size: 11px; font-weight: 400; }
+.task-list { container-type: inline-size; }
+.task-list .task-columns, .task-list .task-row {
+  grid-template-columns: minmax(0, 1fr) 76px 46px minmax(102px, max-content) 42px;
+}
+.task-title .task-date-mobile { display: none; }
+.ka-home-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: 18px;
+}
+.ka-home-intro .ka-hero { min-width: 0; }
+.ka-home-intro .ka-hero-inner { padding-right: 0; }
+.ka-home-intro .ka-hero h1 { font-size: clamp(30px, 3.6vw, 48px); }
+.ka-imminent-card {
+  position: relative;
+  isolation: isolate;
+  justify-self: end;
+  width: 258px;
+  max-width: 100%;
+  min-height: 56px;
+  margin-top: 29px;
+  padding: 0;
+  border-radius: 28px;
+  corner-shape: round;
+  transition: width 320ms cubic-bezier(.2,.75,.25,1), border-radius 320ms ease;
+}
+.ka-imminent-card.is-expanded { width: 300px; border-radius: 22px; }
+.ka-imminent-toggle { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 54px; padding: 9px 14px; text-align: left; border-radius: 28px; }
+.ka-imminent-toggle:hover { background: #ffffff08; }
+.ka-imminent-toggle:focus-visible { outline: 2px solid #ffdeac; outline-offset: -3px; }
+.ka-imminent-chevron { flex: none; color: #c1d2e1; transition: transform 320ms cubic-bezier(.2,.75,.25,1); }
+.is-expanded .ka-imminent-chevron { transform: rotate(180deg); }
+.ka-imminent-bell { display: grid; place-items: center; flex: none; color: #ffdaa5; }
+.ka-imminent-task { min-width: 0; flex: 1; }
+.ka-imminent-task strong { display: block; font-size: 12px; font-weight: 500; color: #f0f5fc; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ka-imminent-task small { display: block; font-size: 10px; margin-top: 2px; color: #ffda9b; }
+.ka-imminent-count { flex: none; color: #d6e0e9; font-size: 10px; }
+.ka-imminent-dismiss { position: relative; z-index: 2; width: 26px; height: 26px; border-radius: 50%; }
+.ka-imminent-expand { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 320ms cubic-bezier(.2,.75,.25,1), opacity 180ms ease; }
+.is-expanded .ka-imminent-expand { grid-template-rows: 1fr; opacity: 1; }
+.ka-imminent-expand-inner { overflow: hidden; min-height: 0; }
+.ka-imminent-details { list-style: none; margin: 0 14px; padding: 0; }
+.ka-imminent-details li { display: flex; align-items: center; gap: 6px; border-top: 1px solid #ffffff17; padding-block: 9px; }
+.ka-imminent-detail { flex: 1; min-width: 0; text-align: left; padding: 0; }
+.ka-imminent-detail strong { display: block; color: #f0f5fc; font-weight: 500; font-size: 12px; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.ka-imminent-detail small { display: block; margin-top: 3px; color: #d1bc99; font-size: 10px; }
+.ka-imminent-all { display: block; padding: 9px 14px 12px; color: #c3d4e8; font-size: 11px; }
+.ka-imminent-detail:hover strong, .ka-imminent-all:hover { color: white; }
+.ka-imminent-enter-active, .ka-imminent-leave-active { transition: opacity 240ms ease, transform 320ms cubic-bezier(.2,.75,.25,1); }
+.ka-imminent-enter-from, .ka-imminent-leave-to { opacity: 0; transform: translate(12px, -6px) scale(.98); }
+.task-rows { position: relative; }
+.deadline-panel-enter-active { transition: opacity 260ms ease, transform 260ms cubic-bezier(.2,.75,.28,1); }
+.deadline-panel-enter-from { opacity: 0; transform: translateY(7px); }
+.deadline-row-move, .deadline-row-enter-active, .deadline-row-leave-active {
+  transition: transform 260ms cubic-bezier(.2,.75,.28,1), opacity 170ms ease;
+}
+.deadline-row-enter-from { opacity: 0; transform: translateY(6px); }
+.deadline-row-leave-to { opacity: 0; transform: translateX(8px); }
+.deadline-row-leave-active { position: absolute !important; inset-inline: 0; pointer-events: none; }
+@container (max-width: 470px) {
+  .task-list .task-columns, .task-list .task-row { grid-template-columns: minmax(0, 1fr) 64px 32px; }
+  .task-row > .due, .task-row > .hours, .task-columns > span:nth-child(n+4) { display: none; }
+  .task-title .task-date-mobile { display: flex; margin-top: 3px; }
+}
+@media (max-width: 760px) {
+  .task-list .task-columns, .task-list .task-row { grid-template-columns: minmax(0, 1fr) 64px 32px; }
+  .task-title .task-date-mobile { display: flex; margin-top: 3px; }
+}
+@media (max-width: 950px) {
+  .ka-home-intro { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ka-imminent-card { justify-self: end; margin: -3px 0 6px; }
+}
+@media (forced-colors: active) {
+  .deadline-badge { color: CanvasText; outline: 1px solid CanvasText; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deadline-panel-enter-active, .deadline-row-move, .deadline-row-enter-active, .deadline-row-leave-active {
+    transition: none;
+  }
+  .ka-imminent-card, .ka-imminent-expand, .ka-imminent-chevron { transition: none; }
+}

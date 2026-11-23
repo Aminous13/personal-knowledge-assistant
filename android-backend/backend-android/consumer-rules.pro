@@ -1,0 +1,1 @@
+-keep class com.aipersonalos.backend.AndroidCredentialVault { public *; }

@@ -1,0 +1,2 @@
+Adjacent-pixel detail energy: before=51.05534338358459 after=1.3253098827470686
+Alpha: 0.58 -> 1.0; blur: 6dp -> 12dp; lower existing fog tint parameters

@@ -1,0 +1,24 @@
+# Execution ledger
+
+- Created isolated ai-personal-os-native directory; existing projects untouched.
+- Downloaded upstream fixed commit ec6a3436b63efae8e1e10b85b4b08d4aba79b775.
+- Confirmed official Maven artifacts for Kotlin 2.4.10 and Compose 1.12.0 return HTTP 200; Gradle 9.5.1 distribution available.
+- Initial environment has no detected Java/Gradle/Android SDK. Toolchain installation is workspace-local.
+- Ruling: use original Kotlin rendering library and separate platform launchers; do not continue browser approximation. User explicitly selected Windows + Android.
+- User clarification: visual pixel identity with timetable is NOT required. Preserve original library code; use original FROSTED mode for frosted/translucent effect. No need for source wallpaper.
+- Removed app-defined fill colors, 26dp radius, liquidRefraction override and 94% fallback. Geometry and blur now come from original style/theme; material configuration is read-only.
+- Upstream integrity verified: 53 Kotlin files byte-identical, zero added/modified. Added mandatory build verification and repeatable PowerShell script.
+- Windows business tests passed (7), material contract tests passed (2), three-density direct-original versus adapter PNG equality passed (1). Re-run after selecting FROSTED.
+- Android dependencies require compileSdk 37; SDK 36 is insufficient. Resolving official API 37 platform package, no source downgrades.
+- Android API 37.0 platform archive checksum verified against Google metadata; APK assembleDebug and v2 signature verification passed. No connected Android device; device/GPU visual testing remains unperformed.
+- Final tests: 9 domain + 2 material-contract + 1 native three-density render test = 12 passing. Added two failing cycle regressions before fixing parent-child dependency deadlock.
+- Single independent final review identified three P2 issues; fixed parent completion cycles, goal preselection for linked creation, and dependency loss during edit.
+- Windows self-contained jpackage app-image built and actually launched from release/PersonalOS-Windows. No Vite/browser or installed Java needed. Runtime stderr empty during checked workflows.
+- Manual UI verified task creation/edit/completion confirmation, Ctrl+K search, task detail, five page navigation, single-proposal acceptance then explicit apply. Accepted proposal did not add task before confirmation; afterward exactly one task added and three drafts remained pending.
+- Fixed text content colors in glass dialogs and toast after actual visual inspection. No upstream source changed.
+- User took over visual/sidebar/narrow-window checks after stopping Computer Use with Escape. Continue packaging in background; do not claim those pending checks as manually passed.
+- V0.1.1 user feedback: frost insufficiently translucent. Keep library byte-identical; select original 6dp surface blur and existing alpha uniform default 0.58, adjustable in settings and persisted in Snapshot. No tint/shader/geometry rewrite.
+- Old-render reference failed after parameter change as expected; updated direct-upstream reference with explicit matching parameters. Background-error test verifies clearer material remains visible. Final 14 tests pass, both targets build, 53 upstream source files still unchanged.
+- New version packaged separately; preserve V0.1.0 and its actual-window screenshots. No further Computer Use or automatic app launch; user reviews actual appearance.
+- V0.1.2 feedback: too transparent, wants blur. Restore alpha 1, default 12dp blur adjustable 8–24dp, reduce only existing fog-tint input parameters. Old opacity field ignored with tasks preserved. Original source remains unchanged.
+- Native detail-energy test: 51.0553 before vs 1.3253 after; full sampling removes sharp-background leakage while retaining color variation. Three-density direct-upstream equality passes. Final 15 tests and both target builds pass.
