@@ -40,6 +40,7 @@ function clearFilters() {
 </script>
 
 <template>
+  <div class="ka-page">
   <RouterLink class="ka-tasks-back" :to="homeReminders" replace><ChevronLeft :size="16" />待办提醒</RouterLink>
   <div class="page-title">
     <div><h1>任务管理 <span>{{ store.tasks.length }}</span></h1><p>查看、筛选和更新所有任务。</p></div>
@@ -68,4 +69,5 @@ function clearFilters() {
     <TaskList v-if="!groups.length" :tasks="[]" :today="today" />
   </section>
   <p class="helper">点击任务名称查看详情 · 点击左侧圆圈确认完成 · 缩进表示二级任务</p>
+  </div>
 </template>

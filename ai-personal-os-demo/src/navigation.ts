@@ -7,6 +7,7 @@ interface NavigationLink {
 }
 
 export const homeReminders = { path: '/', hash: '#home-reminders' }
+export const apiSettingsLocation = {path:'/settings',query:{api:'1'}}
 
 export const knowledgeLinks: (NavigationLink & { short: string })[] = [
   { path: '/', title: '助手工作台', short: '助手', icon: 'album' },
@@ -14,8 +15,7 @@ export const knowledgeLinks: (NavigationLink & { short: string })[] = [
 ]
 
 export const actionLinks: NavigationLink[] = [
-  { path: '/goals', title: '目标', icon: 'favorites' },
-  { path: '/planning', title: 'AI 规划', icon: 'album' },
+  { path: '/goals', title: '目标与规划', icon: 'favorites' },
   { path: '/schedule', title: '日程', icon: 'weeks' },
   { path: '/reminders', title: '提醒', icon: 'alarm' },
 ]

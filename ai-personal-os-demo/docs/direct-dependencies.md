@@ -6,6 +6,7 @@
 | @vitejs/plugin-vue | 6.0.11 | MIT |
 | lucide-vue-next | 0.468.0 | ISC |
 | naive-ui | 2.45.3 | MIT |
+| pdfjs-dist | 5.7.284 | Apache-2.0 |
 | typescript | 5.9.3 | Apache-2.0 |
 | vite | 7.3.8 | MIT |
 | vitest | 3.2.7 | MIT |

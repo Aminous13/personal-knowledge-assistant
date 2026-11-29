@@ -19,7 +19,8 @@ class Vault(dict):
         self.pop(reference, None)
 
 
-def test_model_channels_store_and_use_different_keys():
+@pytest.mark.parametrize("answer_model", ["qwen3.7-max", "qwen3.8-flash"])
+def test_model_channels_store_and_use_different_keys(answer_model):
     def embed(request):
         assert request.headers["Authorization"] == "Bearer embedding-key"
         body = json.loads(request.content)
@@ -33,7 +34,7 @@ def test_model_channels_store_and_use_different_keys():
 
     def generate(request):
         assert request.headers["Authorization"] == "Bearer answer-key"
-        assert json.loads(request.content)["model"] == "qwen3.7-max"
+        assert json.loads(request.content)["model"] == answer_model
         return httpx.Response(200, json={"choices": [{"finish_reason": "stop", "message": {
             "content": '{"blocks":[{"text":"Use a reference weight.","citations":[1]}]}'
         }}]})
@@ -44,7 +45,7 @@ def test_model_channels_store_and_use_different_keys():
         EmbeddingGateway(transport=httpx.MockTransport(embed)),
     )
     for channel, model, key in [("embedding", "qwen3.7-text-embedding", "embedding-key"),
-                                ("answer", "qwen3.7-max", "answer-key")]:
+                                ("answer", answer_model, "answer-key")]:
         assert json.loads(service.request(json.dumps({
             "operation": "save", "body": {"channel": channel, "model": model, "key": key},
         })))["status"] == 200
@@ -56,7 +57,8 @@ def test_model_channels_store_and_use_different_keys():
 
     assert call("status", {}) == {
         "embedding": {"model": "qwen3.7-text-embedding", "source": "saved"},
-        "answer": {"model": "qwen3.7-max", "source": "saved"},
+        "answer": {"model": answer_model, "source": "saved"},
+        "planning": {"model": answer_model, "source": "answer"},
     }
     vectors = call("embed", {"texts": ["calibration", "review"], "text_type": "document",
                              "model": "qwen3.7-text-embedding"})["vectors"]
@@ -108,6 +110,30 @@ def context():
 def test_native_plan_and_preserved_key():
     payload = {'items': [{'title': 'Read', 'date': '2026-11-23', 'hours': 0.5, 'reason': 'Learn'}]}
     assert call(planning(payload), 'plan', context()) == (200, payload)
+
+@pytest.mark.parametrize("planning_model", ["qwen3.7-max", "qwen3.8-flash"])
+def test_planning_channel_falls_back_and_uses_its_own_key_and_model_when_configured(planning_model):
+    payload = {'items': [{'title': 'Read', 'date': '2026-11-23', 'hours': 0.5, 'reason': 'Learn'}]}
+    service = planning(payload)
+    assert call(service, 'status', {})[1]['planning'] == {'model': 'qwen3.7-plus', 'source': 'answer'}
+    assert call(service, 'save', {'channel': 'planning', 'model': planning_model, 'key': 'planning-key'})[0] == 200
+    def provider(request):
+        assert request.headers['Authorization'] == 'Bearer planning-key'
+        assert json.loads(request.content)['model'] == planning_model
+        return httpx.Response(200, json={'choices': [{'finish_reason': 'stop', 'message': {'content': json.dumps(payload)}}]})
+    service.chat = BailianGateway(transport=httpx.MockTransport(provider))
+    assert call(service, 'plan', context()) == (200, payload)
+    status = call(service, 'clear', {'channel': 'planning'})[1]
+    assert status['planning'] == {'model': 'qwen3.7-plus', 'source': 'answer'}
+    assert status['answer']['source'] == 'saved'
+
+def test_planning_channel_refreshes_fallback_status_and_cannot_use_embedding_models():
+    service = planning({'items': []})
+    assert call(service, 'save', {'channel': 'planning', 'model': 'text-embedding-v4', 'key': 'bad-key'})[0] == 422
+    result = call(service, 'save', {'channel': 'answer', 'model': 'qwen3.7-max'})[1]
+    assert result['planning'] == {'model': 'qwen3.7-max', 'source': 'answer'}
+    result = call(service, 'clear', {'channel': 'answer'})[1]
+    assert result['planning']['source'] == 'missing'
 
 
 @pytest.mark.parametrize('patch', [{'date': '2026-11-21'}, {'date': '2026-11-25'}, {'hours': 0}, {'hours': True}, {'title': ' '}, {'reason': ''}, {'hours': 25}])

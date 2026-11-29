@@ -134,24 +134,24 @@ onBeforeUnmount(() => { cancelAnimationFrame(frame); window.clearTimeout(clickTi
         @click.capture="guardClick" @keydown="moveByKey">
         <h2>知识空间</h2>
         <span aria-hidden="true" class="ka-dock-indicator" :class="{ 'ka-dock-idle': selected < 0 && !pulling }"></span>
-        <DockOptics :position="position" :active="selected >= 0 || pulling" :pulling="pulling" />
+        <DockOptics :position="position" :active="selected >= 0 || pulling" :pulling="pulling" :selected-index="selected" />
         <RouterLink v-for="item in knowledgeLinks" :key="item.path" :to="item.path" :title="item.title"
           :aria-label="item.title" draggable="false">
-          <NexioIcon :name="item.icon" :size="20" />
+          <NexioIcon :name="item.icon" :size="20" :selected="route.path === item.path" />
           <span class="ka-nav-label">{{ item.title }}</span><span class="ka-dock-label">{{ item.short }}</span>
         </RouterLink>
       </div>
       <div class="ka-nav-group ka-nav-actions">
         <h2>行动计划</h2>
         <RouterLink v-for="item in actionLinks" :key="item.path" :to="item.path" :title="item.title">
-          <NexioIcon :name="item.icon" :size="19" /><span>{{ item.title }}</span>
+          <NexioIcon :name="item.icon" :size="19" :selected="route.path === item.path" /><span>{{ item.title }}</span>
         </RouterLink>
       </div>
       <NativeWorkspaceButton />
     </nav>
     <div class="ka-sidebar-foot"><CircleDot :size="15" /><span>本地工作区<small>数据保存在此浏览器</small></span></div>
     <RouterLink v-glass="glass" class="ka-dock-appearance ka-workspace-glass" aria-label="设置"
-      to="/settings"><NexioIcon name="settings" :size="27" /></RouterLink>
+      to="/settings"><NexioIcon name="settings" :size="27" :selected="route.path === '/settings'" /></RouterLink>
   </aside>
 </template>
 

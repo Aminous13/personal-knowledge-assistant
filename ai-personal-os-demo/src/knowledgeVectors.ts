@@ -1,4 +1,4 @@
-import { paragraphs, type Citation, type Source } from './knowledge'
+import { sourceChunks, type Citation, type Source } from './knowledge'
 import { embedTexts, embeddingDimensions } from './knowledgeModel'
 
 const storeName = 'documents'
@@ -37,7 +37,7 @@ async function throughIndex<T>(mode: IDBTransactionMode, operation: (store: IDBO
 }
 
 async function fingerprint(source: Source) {
-  const input = new TextEncoder().encode(source.body)
+  const input = new TextEncoder().encode(source.pdfPages ? JSON.stringify([source.body, source.pdfPages]) : source.body)
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', input))
   return Array.from(hash, byte => byte.toString(16).padStart(2, '0')).join('')
 }
@@ -68,8 +68,7 @@ export async function indexSource(
 ) {
   const existing = await currentIndex(source, model)
   if (existing) return existing.entries.length
-  const chunks = paragraphs(source.body).flatMap((excerpt, index) =>
-    excerpt.trim() ? [{ paragraph: index + 1, excerpt }] : [])
+  const chunks = sourceChunks(source)
   if (!chunks.length) throw new Error('EMPTY_SOURCE')
   const hash = await fingerprint(source)
   const entries: VectorEntry[] = []
@@ -92,17 +91,18 @@ export async function semanticCitations(question: string, sources: Source[], mod
   const [query] = await embedTexts([question], 'query', model)
   const matches = indexed.flatMap(({ source, index }) => {
     if (!index) return []
-    const chunks = paragraphs(source.body)
+    const chunks = sourceChunks(source)
     return index.entries.flatMap(({ paragraph, vector }) => {
-      const excerpt = chunks[paragraph - 1]
+      const chunk = chunks[paragraph - 1]
+      const excerpt = chunk?.excerpt
       if (!excerpt || vector.length !== embeddingDimensions) return []
       let similarity = 0
       for (let i = 0; i < query.length; i++) similarity += query[i] * vector[i]
-      return similarity >= 0.30 ? [{ sourceId: source.id, title: source.title, paragraph, excerpt, similarity }] : []
+      return similarity >= 0.30 ? [{ sourceId: source.id, title: source.title, paragraph, excerpt, ...(chunk.page ? {page: chunk.page} : {}), similarity }] : []
     })
   })
   return matches.sort((a, b) => b.similarity - a.similarity).slice(0, 4)
-    .map(({ sourceId, title, paragraph, excerpt }) => ({ sourceId, title, paragraph, excerpt }))
+    .map(({ similarity: _similarity, ...citation }) => citation)
 }
 
 export function combineCitations(semantic: Citation[], keywords: Citation[]): Citation[] {

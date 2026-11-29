@@ -179,8 +179,8 @@ class KnowledgeActivity : ComponentActivity() {
             pendingFileChoice = filePathCallback
             try {
                 // Some document providers expose Markdown as a generic binary MIME type.
-                // The Vue editor checks the selected filename, length and UTF-8 before importing.
-                chooseDocument.launch(arrayOf("text/*", "application/json", "application/octet-stream"))
+                // The Vue editor validates text/PDF filename, size and parsed content before import.
+                chooseDocument.launch(arrayOf("text/*", "application/pdf", "application/json", "application/octet-stream"))
             } catch (_: ActivityNotFoundException) {
                 completeFileChoice(null)
                 showMessage("系统文件选择器不可用。")

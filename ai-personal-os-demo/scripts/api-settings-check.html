@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>API 设置隔离验证</title><div id="app"></div>
+<script type="module">
+// Synthetic native transport only on the isolated development origin. No external calls.
+if(location.port!=='5180')throw Error('Use the isolated development port 5180')
+const connections={embedding:{model:'text-embedding-v4',source:'missing'},answer:{model:'qwen3.7-plus',source:'missing'}};
+window.PersonalOsHost={requestKnowledge(id,raw){const {operation,body}=JSON.parse(raw);let result=connections;
+ if(operation==='save')connections[body.channel]={model:body.model,source:'saved'};
+ if(operation==='clear')connections[body.channel]={...connections[body.channel],source:'missing'};
+ if(operation==='test')result={connected:true};
+ queueMicrotask(()=>window.__personalOsKnowledgeReply(id,JSON.stringify({status:200,body:JSON.stringify(result)})));
+}};
+await import('../src/main.ts');
+</script></html>

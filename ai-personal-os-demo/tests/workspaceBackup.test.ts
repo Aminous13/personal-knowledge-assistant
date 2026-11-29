@@ -5,6 +5,19 @@ import { seed } from '../src/data'
 function fixture() { const b = createWorkspaceBackup(); const {tasks, goals} = seed(); b.workspace = {tasks, goals, proposals: [], capacities: {}}; b.knowledge = {sources: [], history: [], dismissed: []}; return parseWorkspaceBackup(JSON.stringify(b)) }
 const parse = (b: unknown) => parseWorkspaceBackup(JSON.stringify(b))
 describe('workspace backups', () => {
+  it('restores old appearance as glass and preserves both reference themes',()=>{
+    const b:any=fixture();delete b.appearance.theme;expect(parse(b).appearance.theme).toBe('glass')
+    for(const theme of ['paper','bold']){b.appearance.theme=theme;expect(parse(b).appearance.theme).toBe(theme)}
+    b.appearance.theme='unknown';expect(()=>parse(b)).toThrow()
+  })
+  it('round trips PDF page provenance and rejects invalid page metadata', () => {
+    const b=fixture(); b.knowledge.sources=[{id:'pdf',title:'报告',body:'第二页',kind:'PDF',category:'测试',updated:1,pdfPages:['','第二页']}]
+    b.knowledge.history=[{id:'pdf-q',question:'q',citations:[{sourceId:'pdf',title:'报告',paragraph:1,page:2,excerpt:'第二页'}]}]
+    expect(parse(b)).toEqual(b)
+    b.knowledge.history[0].citations[0].page=0;expect(()=>parse(b)).toThrow()
+    b.knowledge.history[0].citations[0].page=2;b.knowledge.sources[0].body='被改动的正文';expect(()=>parse(b)).toThrow()
+    b.knowledge.sources[0].body='第二页';b.knowledge.sources[0].pdfPages=[42 as any];expect(()=>parse(b)).toThrow()
+  })
   it('round trips previous version exports and accepts empty workspaces', () => { const b = fixture(); expect(parse(b)).toEqual(b); b.workspace.tasks = []; b.workspace.goals = []; expect(parse(b)).toEqual(b) })
   it('rejects unsupported versions, unknown fields, duplicate IDs and impossible dates', () => {
     const b = fixture(); expect(() => parse({...b, version: 2})).toThrow(); expect(() => parse({...b, apiKey: 'secret'})).toThrow(); b.workspace.tasks.push({...b.workspace.tasks[0]}); expect(() => parse(b)).toThrow(); b.workspace.tasks.pop(); b.workspace.tasks[0].date = '2026-02-30'; expect(() => parse(b)).toThrow()

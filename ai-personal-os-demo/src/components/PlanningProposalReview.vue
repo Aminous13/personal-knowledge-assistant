@@ -1,11 +1,18 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { NModal, useDialog, useMessage } from 'naive-ui'
+import { computed, ref, watch } from 'vue'
+import { NSelect, NModal, useDialog, useMessage } from 'naive-ui'
 import { ArrowRight, Check, GitBranch, Pencil, RefreshCw, X } from 'lucide-vue-next'
 import { store, applyAccepted, available, validateProposalWindow } from '../store'
 import { knowledge } from '../knowledge'
 import { day, capacity, applyProposals, validateTask, type Proposal, type Task } from '../domain'
 import { modelAvailable, planGoal } from '../knowledgeModel'
+import { apiSettingsLocation } from '../navigation'
+import { proposalGoalId, proposalsForGoal } from '../goalPlanning'
+const props=defineProps<{goalId?:string}>()
+const filterGoal=ref('')
+const goalScope=computed(()=>props.goalId ?? filterGoal.value)
+const scoped=computed(()=>proposalsForGoal(store.proposals,store.tasks,goalScope.value))
+watch(()=>store.goals.map(goal=>goal.id),ids=>{if(filterGoal.value && !ids.includes(filterGoal.value))filterGoal.value=''})
 
 const dialog = useDialog()
 const message = useMessage()
@@ -17,10 +24,10 @@ const generationOpen = ref(false)
 const selectedGoal = ref('')
 const instruction = ref('')
 const generationError = ref('')
-const accepted = computed(() => store.proposals.filter(proposal => proposal.decision === 'accepted' && !proposal.applied))
-const shown = computed(() => store.proposals.filter(proposal => filter.value === 'all' || proposal.decision === filter.value))
+const accepted = computed(() => scoped.value.filter(proposal => proposal.decision === 'accepted' && !proposal.applied))
+const shown = computed(() => scoped.value.filter(proposal => filter.value === 'all' || proposal.decision === filter.value))
 const preview = computed(() => {
-  try { return { tasks: applyProposals(store.tasks, store.proposals), error: '' } }
+  try { return { tasks: applyProposals(store.tasks, scoped.value), error: '' } }
   catch (error) { return { tasks: store.tasks, error: (error as Error).message } }
 })
 const conflicts = computed(() => Array.from({ length: 7 }, (_, index) => day(index)).map(date => ({
@@ -29,7 +36,7 @@ const conflicts = computed(() => Array.from({ length: 7 }, (_, index) => day(ind
 const tabs = [{ id: 'all', name: '全部建议' }, { id: 'pending', name: '待审核' }, { id: 'accepted', name: '已接受' }, { id: 'rejected', name: '已拒绝' }]
 
 function openGeneration() {
-  selectedGoal.value = store.goals.find(goal => goal.status === '进行中' && goal.date >= day())?.id ?? ''
+  selectedGoal.value = goalScope.value || (store.goals.find(goal => goal.status === '进行中' && goal.date >= day())?.id ?? '')
   generationError.value = ''
   generationOpen.value = true
 }
@@ -66,14 +73,14 @@ async function generate() {
     message.success(proposals.length ? '规划草案已生成，请逐项审核' : '当前目标暂无适合新增的任务建议')
   } catch (error) {
     const code = error instanceof Error ? error.message : ''
-    generationError.value = code === 'AI_CONFIGURATION_ERROR' ? '请先在设置中配置问答模型的 API Key。'
+    generationError.value = code === 'AI_CONFIGURATION_ERROR' ? '请在设置 → API 与模型中配置规划模型，或配置可沿用的问答模型。'
       : code === 'AI_TIMEOUT' ? '模型响应超时，请稍后重试。'
       : code === 'MODEL_UNAVAILABLE' ? '请在 Windows 或 Android 应用中生成 AI 规划。'
       : '规划生成未完成，请检查目标日期、模型设置和网络后重试。'
   } finally { generating.value = false }
 }
 function edit(proposal: Proposal) {
-  draft.value = { ...proposal, goalId: proposal.goalId ?? store.tasks.find(task => task.id === proposal.taskId)?.goalId ?? store.goals[0]?.id }
+  draft.value = { ...proposal, goalId: proposalGoalId(proposal,store.tasks) ?? props.goalId ?? store.goals[0]?.id }
   editing.value = true
 }
 function save() {
@@ -90,12 +97,13 @@ function save() {
   } catch (error) { message.error((error as Error).message) }
 }
 function apply() {
+  const ids=accepted.value.map(proposal=>proposal.id)
   dialog.warning({
     title: '应用 ' + accepted.value.length + ' 项建议？',
     content: conflicts.value.length ? '将更新已接受的任务建议，部分日期仍有容量冲突，可继续调整排期。' : '确认后会更新任务清单。',
     positiveText: '确认应用', negativeText: '继续审核',
     onPositiveClick: () => {
-      try { applyAccepted(); message.success('规划已应用到任务') }
+      try { applyAccepted(ids); message.success('规划已应用到任务') }
       catch (error) { message.error((error as Error).message); return false }
     },
   })
@@ -103,18 +111,19 @@ function apply() {
 </script>
 
 <template>
-  <div class="ka-page">
-    <div class="page-title">
-      <div><h1>AI 规划</h1><p>根据目标、已有任务和每日容量生成草案，审核后加入任务。</p></div>
-      <button class="primary" :disabled="generating || !store.goals.length" @click="openGeneration"><RefreshCw :size="16" />生成规划草案</button>
-    </div>
+  <section class="ka-planning-review" aria-label="AI 规划草案">
+    <header class="ka-planning-heading">
+      <div><h2>{{ goalId ? 'AI 规划' : '规划草案' }}</h2><p>结合目标与已有任务生成建议，审核后加入任务和日程。</p></div>
+      <button class="ka-button ka-primary" :disabled="generating || !store.goals.length" @click="openGeneration"><RefreshCw :size="16" />生成规划草案</button>
+    </header>
+    <label v-if="!goalId" class="ka-planning-scope">查看目标<NSelect v-model:value="filterGoal" aria-label="按目标筛选草案" :options="[{label:'全部目标',value:''},...store.goals.map(goal=>({label:goal.name,value:goal.id}))]" /></label>
     <p v-if="!store.goals.length" class="card ka-empty">先<RouterLink to="/goals">创建一个目标</RouterLink>，再生成规划。</p>
     <p v-else-if="!modelAvailable" class="card ka-empty">可在 Windows 或 Android 应用内配置模型并生成 AI 规划。知识问答转入的草案可在这里审核。</p>
     <div class="planning-layout">
       <div>
         <div class="proposal-tabs">
           <button v-for="tab in tabs" :key="tab.id" :class="{ active: filter === tab.id }" @click="filter = tab.id">{{ tab.name }}</button>
-          <button class="accept-all" @click="store.proposals.forEach(proposal => { if (proposal.decision === 'pending' && !proposal.applied) proposal.decision = 'accepted' })">接受全部待审核</button>
+          <button class="accept-all" @click="scoped.forEach(proposal => { if (proposal.decision === 'pending' && !proposal.applied) proposal.decision = 'accepted' })">接受当前范围待审核</button>
         </div>
         <p v-if="preview.error" class="ka-error" role="alert">{{ preview.error }}</p>
         <article v-for="proposal in shown" :key="proposal.id" class="card proposal" :class="{ rejected: proposal.decision === 'rejected', applied: proposal.applied }">
@@ -146,24 +155,38 @@ function apply() {
         </section>
       </aside>
     </div>
-    <NModal v-model:show="generationOpen" preset="card" title="生成规划草案" class="ka-dialog" :closable="!generating" :mask-closable="!generating" :close-on-esc="!generating">
+    <NModal transform-origin="mouse" v-model:show="generationOpen" preset="card" title="生成规划草案" class="ka-dialog" :closable="!generating" :mask-closable="!generating" :close-on-esc="!generating">
       <form class="ka-form" @submit.prevent="generate">
-        <label>关联目标<select v-model="selectedGoal" :disabled="generating" required><option disabled value="">请选择目标</option><option v-for="goal in store.goals" :key="goal.id" :value="goal.id">{{ goal.name }}</option></select></label>
+        <label>关联目标<NSelect v-model:value="selectedGoal" :disabled="generating || !!goalId" aria-label="关联目标" placeholder="请选择目标" :options="store.goals.map(goal => ({label:goal.name,value:goal.id}))" /></label>
         <label>规划偏好<textarea v-model="instruction" rows="3" maxlength="2000" placeholder="例如每天最多一小时，先复习基础知识" :disabled="generating" /></label>
+        <p class="ka-model-status">使用独立的规划模型；未单独配置时沿用问答配置。<RouterLink v-if="!generating" :to="apiSettingsLocation" @click="generationOpen = false">管理 API Key</RouterLink></p>
         <p class="ka-model-status">会将目标、已有任务和每日可用容量发送给问答模型，单次最多生成 8 项建议，规划范围最长一年。</p>
         <p v-if="generationError" class="ka-error" role="alert">{{ generationError }}</p>
         <div class="ka-form-actions"><button type="button" class="ka-button" :disabled="generating" @click="generationOpen = false">取消</button><button class="ka-button ka-primary" type="submit" :disabled="generating || !modelAvailable">{{ generating ? '正在生成…' : '生成草案' }}</button></div>
       </form>
     </NModal>
-    <NModal v-model:show="editing" preset="card" title="修改建议后接受" class="ka-dialog">
+    <NModal transform-origin="mouse" v-model:show="editing" preset="card" title="修改建议后接受" class="ka-dialog">
       <form v-if="draft" class="ka-form" @submit.prevent="save">
-        <label>关联目标<select v-model="draft.goalId" required><option v-for="goal in store.goals" :key="goal.id" :value="goal.id">{{ goal.name }}</option></select></label>
+        <label>关联目标<NSelect v-model:value="draft.goalId" :disabled="!!goalId || draft.type !== '新建'" aria-label="关联目标" :options="store.goals.map(goal => ({label:goal.name,value:goal.id}))" /></label>
         <label>任务名称<input v-model="draft.title" required maxlength="200" /></label>
         <label>安排日期<input v-model="draft.date" type="date" required /></label>
         <label>预计工时<input v-model.number="draft.hours" type="number" min="0.25" max="24" step="0.25" required /></label>
-        <label>依赖任务<select v-model="draft.dependsOn"><option :value="undefined">无依赖</option><option v-for="task in store.tasks.filter(item => item.id !== draft?.taskId)" :key="task.id" :value="task.id">{{ task.title }}</option></select></label>
+        <label>依赖任务<NSelect :value="draft.dependsOn ?? null" @update:value="value => { if (draft) draft.dependsOn = value ?? undefined }" clearable aria-label="依赖任务" placeholder="无依赖" :options="store.tasks.filter(item => item.id !== draft?.taskId).map(task => ({label:task.title,value:task.id}))" /></label>
         <div class="ka-form-actions"><button type="button" class="ka-button" @click="editing = false">取消</button><button class="ka-button ka-primary" type="submit">保存并接受</button></div>
       </form>
     </NModal>
-  </div>
+  </section>
 </template>
+
+<style scoped>
+.ka-planning-review { display:grid;gap:16px;min-width:0; }
+.ka-planning-heading { display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap; }
+.ka-planning-heading h2 { font-size:20px;line-height:1.3;margin:0; }
+.ka-planning-heading p { color:var(--ka-muted);font-size:12px;line-height:1.6;margin:5px 0 0; }
+.ka-planning-scope { display:flex;align-items:center;gap:12px;color:var(--ka-muted);font-size:12px; }
+.ka-planning-scope .n-select { max-width:280px;min-width:150px; }
+.ka-planning-review .card { border-radius:var(--theme-radius,20px);background:var(--theme-card,var(--card));border-color:var(--theme-line,var(--ka-rim)); }
+.ka-planning-review .review-stat b { color:var(--ka-ink); }
+.ka-planning-review .proposal-type { color:var(--theme-accent,#c8b1f9); }
+.ka-planning-review .proposal-diff > div { background:var(--secondary-field-fill);border:1px solid var(--ka-rim); }
+</style>

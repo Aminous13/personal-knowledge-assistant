@@ -18,10 +18,12 @@ const android = host.PersonalOsHost
 export const modelAvailable = Boolean(windows || typeof android?.requestKnowledge === 'function')
 export const channelModels = {
   embedding: ['qwen3.7-text-embedding', 'text-embedding-v4'],
-  answer: ['qwen3.7-plus', 'qwen3.7-max', 'qwen3.7-flash'],
+  answer: ['qwen3.7-plus', 'qwen3.7-max', 'qwen3.7-flash', 'qwen3.8-flash'],
+  planning: ['qwen3.7-plus', 'qwen3.7-max', 'qwen3.7-flash', 'qwen3.8-flash'],
 } as const
 export type ModelChannel = keyof typeof channelModels
-type ModelStatus = Record<ModelChannel, { model: string; source: 'saved' | 'workspace' | 'missing' }>
+export const modelChannels: ModelChannel[] = ['embedding','answer','planning']
+type ModelStatus = Record<ModelChannel, { model: string; source: 'saved' | 'workspace' | 'answer' | 'missing' }>
 type Operation = 'status' | 'save' | 'clear' | 'embed' | 'answer' | 'plan' | 'test'
 export const modelStatus = shallowRef<ModelStatus>()
 let readingStatus: Promise<ModelStatus> | undefined

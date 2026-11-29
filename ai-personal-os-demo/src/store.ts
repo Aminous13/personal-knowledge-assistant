@@ -43,6 +43,11 @@ export function saveTask(task: Task) {
   if (error) throw Error(error)
   if (!store.goals.some(goal => goal.id === task.goalId)) throw Error('请选择目标')
   const index = store.tasks.findIndex(item => item.id === task.id)
+  const next = store.tasks.filter(item => item.id !== task.id).concat({ ...task })
+  for (const item of next) {
+    const invalid = validateTask(item, next) || validateReminder(item)
+    if (invalid) throw Error(item.id === task.id ? invalid : '此修改会影响「' + item.title + '」：' + invalid + '，请先调整关联任务')
+  }
   if (task.status === 'done' && store.tasks[index]?.status !== 'done') task.completedDate = day()
   if (task.status !== 'done') task.completedDate = undefined
   if (index < 0) store.tasks.push({ ...task })
@@ -68,18 +73,22 @@ export function removeGoal(id: string) {
   store.goals = store.goals.filter(goal => goal.id !== id)
   store.proposals = store.proposals.filter(proposal => proposal.applied || proposal.goalId !== id)
 }
-export function applyAccepted() {
-  for (const proposal of store.proposals.filter(item => item.decision === 'accepted' && !item.applied)) {
+export function applyAccepted(ids?: readonly string[]) {
+  const selected = ids === undefined ? store.proposals : store.proposals.filter(item=>ids.includes(item.id))
+  if(ids && (new Set(ids).size !== selected.length || selected.some(item=>item.decision!=='accepted'))) throw Error('草案状态已变化，请重新审核')
+  const ready = selected.filter(item => item.decision === 'accepted' && !item.applied)
+  if(!ready.length)return
+  for (const proposal of ready) {
     if (proposal.type === '新建' && !store.goals.some(goal => goal.id === proposal.goalId)) throw Error('草案关联的目标已不存在，请重新选择目标')
     validateProposalWindow(proposal)
   }
-  const next = applyProposals(store.tasks, store.proposals)
+  const next = applyProposals(store.tasks, ready)
   for (const task of next) {
     const error = validateReminder(task)
     if (error) throw Error(error)
   }
   store.tasks = next
-  store.proposals.forEach(proposal => { if (proposal.decision === 'accepted') proposal.applied = true })
+  ready.forEach(proposal => { proposal.applied = true })
 }
 export function validateProposalWindow(proposal: Proposal) {
   if (proposal.type === '取消') return

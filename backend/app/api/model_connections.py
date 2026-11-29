@@ -17,7 +17,7 @@ from app.modules.preferences import version
 
 
 router = APIRouter(tags=["model"])
-ModelName = Literal["qwen3.7-plus", "qwen3.7-max", "qwen3.7-flash"]
+ModelName = Literal["qwen3.7-plus", "qwen3.7-max", "qwen3.7-flash", "qwen3.8-flash"]
 
 
 class ConnectionPut(Input):

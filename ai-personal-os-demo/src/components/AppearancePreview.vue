@@ -1,15 +1,18 @@
 <script setup lang="ts">
-import { nextTick, ref, watch } from 'vue'
+import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { Focus, Palette, X } from 'lucide-vue-next'
 import { useMessage } from 'naive-ui'
-import { appearance, appearanceOpen, applyAppearance, type Appearance, type Material } from '../appearance'
+import { appearance, appearanceOpen, applyAppearance, themeChoices, type Appearance, type Material } from '../appearance'
 
 import { wallpapers, wallpaperChoices } from '../wallpapers'
+import { surfaceMotion } from '../surfaceMotion'
 
 const message = useMessage()
 const dialog = ref<HTMLDialogElement>()
 const draft = defineModel<Appearance | null>('draft', { required: true })
 const controls = ref(true)
+const closing = ref(false)
+let closingAnimation: Animation | undefined
 const materials: { value: Material; label: string }[] = [
   { value: 'soft', label: '柔光玻璃' },
   { value: 'frosted', label: '清透磨砂' },
@@ -17,16 +20,28 @@ const materials: { value: Material; label: string }[] = [
 ]
 
 watch(appearanceOpen, async open => {
+  closingAnimation?.cancel()
+  closingAnimation = undefined
   if (open) {
+    closing.value = false
     draft.value = { ...appearance }
     controls.value = true
     await nextTick()
     if (appearanceOpen.value && !dialog.value?.open) dialog.value?.showModal()
   } else {
-    dialog.value?.close()
-    draft.value = null
+    const element = dialog.value
+    const finish = () => { element?.close(); draft.value = null; closing.value = false }
+    if (!element?.open || matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return }
+    closing.value = true
+    const animation = element.animate([{opacity:1},{opacity:0}],{...surfaceMotion.close,fill:'both'})
+    closingAnimation = animation
+    animation.finished.then(()=>{
+      if (closingAnimation !== animation || appearanceOpen.value) return
+      finish();animation.cancel();closingAnimation=undefined
+    }).catch(()=>{})
   }
 })
+onBeforeUnmount(()=>{closingAnimation?.cancel();dialog.value?.close()})
 
 function close() { appearanceOpen.value = false }
 function apply() {
@@ -39,7 +54,7 @@ function apply() {
 </script>
 
 <template>
-  <dialog ref="dialog" class="ka-appearance-dialog" aria-labelledby="ka-appearance-title"
+  <dialog ref="dialog" class="ka-appearance-dialog" :inert="closing" aria-labelledby="ka-appearance-title"
     @cancel.prevent="close">
     <template v-if="draft">
       <header class="ka-preview-head">
@@ -50,6 +65,8 @@ function apply() {
       <div class="ka-window-hole" aria-hidden="true"></div>
       <div class="ka-preview-tail">
         <section v-if="controls" class="ka-preview-controls" aria-label="外观设置">
+          <div class="ka-preview-themes" role="group" aria-label="预览界面主题"><button v-for="theme in themeChoices" :key="theme.id" type="button" :aria-pressed="draft.theme===theme.id" @click="draft.theme=theme.id">{{ theme.label }}</button></div>
+          <template v-if="draft.theme === 'glass'">
           <div class="ka-wallpaper-choices" role="group" aria-label="选择壁纸">
             <button v-for="id in wallpaperChoices" :key="id" type="button" :aria-pressed="draft.wallpaper === id"
               @click="draft.wallpaper = id">
@@ -70,6 +87,7 @@ function apply() {
             </label>
           </div>
           <label class="ka-preview-check"><input v-model="draft.progressive" type="checkbox" /> 顶栏渐进模糊</label>
+          </template>
         </section>
         <div class="ka-preview-dock">
           <button type="button" aria-label="关闭外观" @click="close"><X :size="23" /></button>

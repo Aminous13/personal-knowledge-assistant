@@ -1,18 +1,19 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { Bell, ChevronLeft, Database, Download, Palette, Settings2, Sparkles } from 'lucide-vue-next'
-import { useDialog, useMessage } from 'naive-ui'
-import { appearance, appearanceOpen, useWorkspaceGlass } from '../appearance'
+import { NSelect, useDialog, useMessage } from 'naive-ui'
+import { appearance, appearanceOpen, applyAppearance, themeChoices, useWorkspaceGlass } from '../appearance'
 import { wallpapers } from '../wallpapers'
 import { preferences } from '../preferences'
 import { knowledge } from '../knowledge'
-import { modelAvailable, modelStatus, readModelStatus } from '../knowledgeModel'
+import { modelAvailable, modelChannels, modelStatus, readModelStatus, type ModelChannel } from '../knowledgeModel'
 import { clearVectorIndexes, vectorIndexCount } from '../knowledgeVectors'
 import { store } from '../store'
 import { nativeRemindersAvailable, nativeReminderPermission, requestNativeReminderPermission } from '../nativeReminders'
 import { day } from '../domain'
 import { createWorkspaceBackup, parseWorkspaceBackup, restoreWorkspaceBackup, maxBackupBytes } from '../workspaceBackup'
-import KnowledgeModelSettings from '../components/KnowledgeModelSettings.vue'
+import ApiSettingsDialog from '../components/ApiSettingsDialog.vue'
 import NativeWorkspaceButton from '../components/NativeWorkspaceButton.vue'
 import { exportNativeBackup, nativeBackupAvailable } from '../nativeBackup'
 
@@ -20,6 +21,9 @@ const dialog = useDialog()
 const message = useMessage()
 const glass = useWorkspaceGlass('panel')
 const modelsOpen = ref(false)
+const route=useRoute(),router=useRouter()
+watch(()=>route.query.api,value=>{if(value==='1')modelsOpen.value=true})
+watch(modelsOpen,open=>{if(!open && route.query.api)void router.replace({path:route.path,query:{...route.query,api:undefined}})})
 const modelsError = ref('')
 const indexCount = ref<number>()
 const clearing = ref(false)
@@ -50,13 +54,14 @@ async function refreshModelStatus() {
   catch { modelsError.value = '模型状态读取失败，请重试。' }
 }
 onMounted(() => {
+  if(route.query.api==='1')modelsOpen.value=true
   if (modelAvailable) void refreshModelStatus()
   void vectorIndexCount().then(count => { indexCount.value = count }).catch(() => {})
 })
 
-function connectionText(channel: 'embedding' | 'answer') {
+function connectionText(channel: ModelChannel) {
   const source = modelStatus.value?.[channel].source
-  return source === 'saved' ? '已配置' : source === 'workspace' ? '沿用原工作台' : source === 'missing' ? '待配置' : '读取中…'
+  return source === 'saved' ? '已配置' : source === 'answer' ? '沿用问答配置' : source === 'workspace' ? '沿用原工作台' : source === 'missing' ? '待配置' : '读取中…'
 }
 
 const exporting = ref(false)
@@ -145,17 +150,17 @@ function clearIndexes() {
     <p v-if="preferences.storageError" class="ka-error" role="alert">{{ preferences.storageError }}</p>
 
     <section v-glass="glass" class="ka-panel ka-workspace-glass ka-settings-section" aria-labelledby="settings-models">
-      <header class="ka-panel-head"><span class="ka-icon ka-icon-blue"><Sparkles :size="18" /></span><div><h2 id="settings-models">模型与问答</h2><p>分别配置检索资料与生成回答的模型。</p></div></header>
+      <header class="ka-panel-head"><span class="ka-icon ka-icon-blue"><Sparkles :size="18" /></span><div><h2 id="settings-models">API 与模型</h2><p>集中管理向量检索、知识问答与 AI 规划的 API Key。</p></div></header>
       <div class="ka-settings-body">
         <template v-if="modelAvailable">
-          <div v-for="channel in (['embedding', 'answer'] as const)" :key="channel" class="ka-setting-row">
-            <div><strong>{{ channel === 'embedding' ? '向量模型' : '问答模型' }}</strong><small>{{ modelStatus?.[channel].model ?? '正在读取模型…' }}</small></div>
+          <div v-for="channel in modelChannels" :key="channel" class="ka-setting-row">
+            <div><strong>{{ channel === 'embedding' ? '向量检索' : channel === 'answer' ? '知识问答' : 'AI 规划' }}</strong><small>{{ modelStatus?.[channel].model ?? '正在读取模型…' }}</small></div>
             <span class="ka-settings-status">{{ connectionText(channel) }}</span>
           </div>
           <p v-if="modelsError" class="ka-error" role="alert">{{ modelsError }} <button @click="refreshModelStatus">重试</button></p>
-          <button class="ka-button" @click="modelsOpen = true"><Settings2 :size="15" />配置模型与 Key</button>
         </template>
-        <p v-else class="ka-settings-note">模型与 API Key 可在 Windows 或 Android 应用内配置。</p>
+        <p v-else class="ka-settings-note">向量、问答与 AI 规划的 Key 统一在这里管理。保存和测试连接需使用 Windows 或 Android 应用。</p>
+        <button class="ka-button" @click="modelsOpen = true"><Settings2 :size="15" />管理 API Key</button>
         <label class="ka-setting-row">
           <span><strong>默认开启 AI 问答</strong><small>新打开助手时，用检索到的原文生成回答。</small></span>
           <input v-model="preferences.defaultAI" type="checkbox" role="switch" :disabled="!modelAvailable" />
@@ -168,7 +173,7 @@ function clearIndexes() {
       <header class="ka-panel-head"><span class="ka-icon ka-icon-amber"><Bell :size="18" /></span><div><h2 id="settings-reminders">待办提醒</h2><p>调整首页临期任务的呈现方式。</p></div></header>
       <div class="ka-settings-body">
         <label class="ka-setting-row"><span><strong>首页临期气泡</strong><small>将接近截止时间的任务提到首页右上角。</small></span><input v-model="preferences.imminentEnabled" type="checkbox" role="switch" /></label>
-        <label class="ka-setting-row"><span><strong>提前提醒</strong><small>按任务截止时间计算，未填写时按当天 24:00。</small></span><select v-model.number="preferences.imminentHours" :disabled="!preferences.imminentEnabled" aria-label="提前提醒"><option :value="6">6 小时内</option><option :value="12">12 小时内</option><option :value="24">24 小时内</option></select></label>
+        <label class="ka-setting-row"><span><strong>提前提醒</strong><small>按任务截止时间计算，未填写时按当天 24:00。</small></span><NSelect v-model:value="preferences.imminentHours" class="ka-hours-select" :disabled="!preferences.imminentEnabled" aria-label="提前提醒" :options="[6,12,24].map(value => ({label:value+' 小时内',value}))" /></label>
         <label class="ka-setting-row"><span><strong>气泡随波浮动</strong><small>缓慢起伏与侧倾，展开或悬停时停稳。</small></span><input v-model="preferences.bubbleMotion" type="checkbox" role="switch" :disabled="!preferences.imminentEnabled" /></label>
         <label class="ka-setting-row"><span><strong>系统通知</strong><small>在任务详情中设置提醒时间，完成或删除任务后取消通知。</small></span><input :checked="preferences.systemNotifications" type="checkbox" role="switch" :disabled="!nativeRemindersAvailable" @change="toggleSystemNotifications" /></label>
         <p class="ka-settings-note">{{ nativeRemindersAvailable ? 'Windows 需保持应用或托盘运行，并允许系统通知；Android 需允许通知，系统省电可能延迟提醒，强行停止应用后需重新打开。' : '网页版显示应用内提醒，Windows 和 Android 版支持系统通知。' }} 动效遵循系统的“减少动态效果”设置。</p>
@@ -177,7 +182,14 @@ function clearIndexes() {
 
     <section v-glass="glass" class="ka-panel ka-workspace-glass ka-settings-section" aria-labelledby="settings-appearance">
       <header class="ka-panel-head"><span class="ka-icon ka-icon-violet"><Palette :size="18" /></span><div><h2 id="settings-appearance">外观</h2><p>预览壁纸和玻璃材质后应用。</p></div></header>
-      <div class="ka-settings-body"><div class="ka-setting-row"><div><strong>{{ wallpapers[appearance.wallpaper].label }}</strong><small>{{ materials[appearance.material] }} · 模糊 {{ appearance.blur }} · 亮度 {{ appearance.brightness }}%</small></div><button class="ka-button" @click="appearanceOpen = true">外观预览</button></div></div>
+      <div class="ka-settings-body">
+        <div class="ka-theme-choices" role="group" aria-label="界面主题">
+          <button v-for="theme in themeChoices" :key="theme.id" type="button" :data-choice="theme.id" :aria-pressed="appearance.theme === theme.id" @click="applyAppearance({...appearance,theme:theme.id})">
+            <span class="ka-theme-sample" aria-hidden="true">Aa<span></span></span><strong>{{ theme.label }}</strong><small>{{ theme.description }}</small>
+          </button>
+        </div>
+        <div class="ka-setting-row"><div><strong>{{ appearance.theme === 'glass' ? wallpapers[appearance.wallpaper].label : '主题与壁纸预览' }}</strong><small>{{ appearance.theme === 'glass' ? materials[appearance.material] + ' · 模糊 ' + appearance.blur + ' · 亮度 ' + appearance.brightness + '%' : '两套主题共用页面布局、表单和开合动画' }}</small></div><button class="ka-button" @click="appearanceOpen = true">外观预览</button></div>
+      </div>
     </section>
 
     <section v-glass="glass" class="ka-panel ka-workspace-glass ka-settings-section" aria-labelledby="settings-data">
@@ -192,7 +204,7 @@ function clearIndexes() {
         <NativeWorkspaceButton />
       </div>
     </section>
-    <KnowledgeModelSettings v-if="modelAvailable" v-model:show="modelsOpen" />
+    <ApiSettingsDialog v-model:show="modelsOpen" />
   </div>
 </template>
 

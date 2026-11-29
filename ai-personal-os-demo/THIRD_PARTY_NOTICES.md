@@ -45,6 +45,10 @@
 
 主导航、外观入口、搜索和新增使用 NexioUI 0.1.1 的十个矢量路径，固定源码提交 499fc1e318cd5fc82aa5709b9ef42655b547d549。路径、视口、填充规则和坐标方向转换为 SVG，保存于 src/assets/nexio-icons.json。源文件声明 Copyright 2025, compose-miuix-ui contributors，许可证为 Apache-2.0。完整原文保存在 docs/licenses/NexioUI-0.1.1--LICENSE。语义映射与 Vue 组件为 Personal OS 实现。
 
+## PDF 正文提取
+
+使用 Mozilla PDF.js（pdfjs-dist 5.7.284，Apache-2.0）在本地提取 PDF 文字。构建同时打包解析工作线程、CMap、标准字体和相关资源，不依赖在线 CDN。许可证保存于 docs/licenses/pdfjs-dist--LICENSE，各资源目录中的附带许可随资源一同保留。
+
 ## 默认网页壁纸
 
 山岚照片由 Willian Justen de Vasconcellos 摄于巴西彼得罗波利斯，来源为 https://unsplash.com/photos/landscape-photography-of-mountains-with-fog-_MMP5j_fCqw 。个人知识助手采用 Unsplash License（https://unsplash.com/license）提供的资源，保存为 src/assets/mountain-fog.jpg。页面根据屏幕比例实时裁切，并用同一份纹理绘制背景和玻璃。

@@ -1,7 +1,7 @@
 import { day, validateTask, validateReminder, type Task, type Goal, type Proposal } from './domain'
 import { knowledge, type Source, type Exchange } from './knowledge'
 import { store } from './store'
-import { appearance, type Appearance } from './appearance'
+import { appearance, isInterfaceTheme, type Appearance } from './appearance'
 import { preferenceValues } from './preferences'
 import { isWallpaperId } from './wallpapers'
 import { clearVectorIndexes } from './knowledgeVectors'
@@ -35,10 +35,13 @@ export function parseWorkspaceBackup(raw: string): WorkspaceBackup {
   const sourceIds = uniqueIds(sources), goalIds = uniqueIds(goals), taskIds = uniqueIds(tasks)
   uniqueIds(history); uniqueIds(proposals); strings(dismissed)
   const refs = (value: any) => { if (value !== undefined) for (const id of strings(value)) check(sourceIds.has(id), '关联资料不存在') }
-  for (const s of sources) { fields(s, ['id', 'title', 'body', 'kind', 'category', 'updated']); text(s.title, '资料标题', false); text(s.body); text(s.category); check(['TXT', 'MD', '笔记'].includes(s.kind), '资料类型'); number(s.updated, 0) }
+  for (const s of sources) {
+    fields(s, ['id', 'title', 'body', 'kind', 'category', 'updated'], ['pdfPages']); text(s.title, '资料标题', false); text(s.body); text(s.category); check(['TXT', 'MD', 'PDF', '笔记'].includes(s.kind), '资料类型'); number(s.updated, 0)
+    if (s.pdfPages !== undefined) { check(s.kind === 'PDF', 'PDF 页码信息'); const pages=list(s.pdfPages); check(pages.length > 0 && pages.length <= 300, 'PDF 页数'); pages.forEach(page=>text(page, 'PDF 页面正文')); check(s.body === pages.filter(Boolean).join('\n\n'), 'PDF 正文与页码不一致') }
+  }
   for (const h of history) {
     fields(h, ['id', 'question', 'citations'], ['answer']); text(h.question, '问题', false)
-    for (const c of list(h.citations)) { fields(c, ['sourceId', 'title', 'paragraph', 'excerpt']); text(c.sourceId, '引用资料编号', false); text(c.title); text(c.excerpt); check(Number.isInteger(c.paragraph) && c.paragraph > 0, '引用段落编号') }
+    for (const c of list(h.citations)) { fields(c, ['sourceId', 'title', 'paragraph', 'excerpt'], ['page']); text(c.sourceId, '引用资料编号', false); text(c.title); text(c.excerpt); check(Number.isInteger(c.paragraph) && c.paragraph > 0, '引用段落编号'); if(c.page !== undefined) check(Number.isInteger(c.page) && c.page > 0 && c.page <= 300, 'PDF 引用页码') }
     // History retains snapshots even when the original source was edited or deleted.
     if (h.answer !== undefined) for (const a of list(h.answer)) { fields(a, ['text', 'citations']); text(a.text); const nums = list(a.citations); check(new Set(nums).size === nums.length && nums.every(n => Number.isInteger(n) && n >= 1 && n <= h.citations.length), '回答引用编号越界') }
   }
@@ -57,7 +60,7 @@ export function parseWorkspaceBackup(raw: string): WorkspaceBackup {
     if (p.goalId !== undefined) check(goalIds.has(p.goalId), '草案目标不存在'); if (p.taskId !== undefined) check(taskIds.has(p.taskId), '草案任务不存在'); if (p.type !== '新建') check(taskIds.has(p.taskId), '草案缺少原任务'); if (p.dependsOn) check(taskIds.has(p.dependsOn), '草案依赖不存在'); if (p.before !== undefined) { taskShape(p.before); check(p.before.id === p.taskId, '草案原任务不匹配') }
   }
   record(capacities, '每日容量'); for (const [key, value] of Object.entries(capacities)) { date(key); number(value, 0, 24) }
-  fields(b.appearance, ['material', 'blur', 'brightness', 'progressive', 'wallpaper']); check(['soft', 'frosted', 'solid'].includes(b.appearance.material) && typeof b.appearance.progressive === 'boolean' && isWallpaperId(b.appearance.wallpaper), '外观设置'); number(b.appearance.blur, 8, 42); number(b.appearance.brightness, 55, 115)
+  fields(b.appearance, ['material', 'blur', 'brightness', 'progressive', 'wallpaper'], ['theme']); if(b.appearance.theme===undefined)b.appearance.theme='glass'; check(isInterfaceTheme(b.appearance.theme), '界面主题'); check(['soft', 'frosted', 'solid'].includes(b.appearance.material) && typeof b.appearance.progressive === 'boolean' && isWallpaperId(b.appearance.wallpaper), '外观设置'); number(b.appearance.blur, 8, 42); number(b.appearance.brightness, 55, 115)
   fields(b.preferences, ['imminentEnabled', 'imminentHours', 'bubbleMotion', 'defaultAI'], ['systemNotifications']); if (b.preferences.systemNotifications === undefined) b.preferences.systemNotifications = false; check(typeof b.preferences.systemNotifications === 'boolean', '系统提醒偏好'); check(['imminentEnabled', 'bubbleMotion', 'defaultAI'].every(k => typeof b.preferences[k] === 'boolean') && [6, 12, 24].includes(b.preferences.imminentHours), '偏好设置')
   return b as WorkspaceBackup
 }

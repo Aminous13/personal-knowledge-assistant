@@ -17,13 +17,14 @@ from app.modules.knowledge_planning import PlanRequest, propose_plan
 
 
 EMBEDDING_MODELS = ("qwen3.7-text-embedding", "text-embedding-v4")
-DEFAULTS = {"embedding": EMBEDDING_MODELS[0], "answer": DEFAULT_MODEL}
+DEFAULTS = {"embedding": EMBEDDING_MODELS[0], "answer": DEFAULT_MODEL, "planning": DEFAULT_MODEL}
 # Fixed UUIDs also work with Android's UUID-only credential vault.
 REFERENCES = {
     "embedding": "d37d70d9-72bb-4367-b08a-643089d30246",
     "answer": "e2b52673-fdce-43b6-9ae8-02dd5ee59da6",
+    "planning": "d2e37a1f-b179-41b5-bbe3-0ecfc7ce5173",
 }
-Channel = Literal["embedding", "answer"]
+Channel = Literal["embedding", "answer", "planning"]
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
 
 
@@ -73,6 +74,9 @@ class KnowledgeModels:
             except ValueError:
                 raise CredentialsError("模型凭据内容无效。") from None
             return connection.model, connection.key, "saved"
+        if channel == "planning":
+            model, key, _ = self.connection("answer")
+            return model, key, "answer" if key else "missing"
         if channel == "answer":
             model, reference = self.legacy()
             key = load_key(self.vault, reference)
@@ -118,9 +122,9 @@ class KnowledgeModels:
         return {"connected": True}
 
     def plan(self, body):
-        model, key, _ = self.connection("answer")
+        model, key, _ = self.connection("planning")
         if not key:
-            raise Problem(409, "AI_CONFIGURATION_ERROR", "请配置问答 API Key。")
+            raise Problem(409, "AI_CONFIGURATION_ERROR", "请配置规划 API Key，或设置可沿用的问答配置。")
         return propose_plan(body, self.chat, model, key)
 
     def change(self, operation, data):
@@ -139,8 +143,8 @@ class KnowledgeModels:
                 raise Problem(409, code, "请先配置 API Key。")
             record = Connection(model=config.model, key=key).model_dump_json()
             self.vault.put(REFERENCES[config.channel], record)
-        model, _, source = self.connection(config.channel)
-        return {config.channel: {"model": model, "source": source}}
+        # Answer changes also update the effective inherited planning configuration.
+        return self.status()
 
     def request(self, raw):
         try:

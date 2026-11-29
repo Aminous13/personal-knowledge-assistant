@@ -6,7 +6,6 @@ import Reminders from './views/Reminders.vue'
 import Dashboard from './views/Dashboard.vue'
 import Tasks from './views/Tasks.vue'
 import Goals from './views/Goals.vue'
-import Planning from './views/Planning.vue'
 import Schedule from './views/Schedule.vue'
 import GlassLab from './views/GlassLab.vue'
 import Settings from './views/Settings.vue'
@@ -17,13 +16,18 @@ import './style.css'
 import './liquid-glass.css'
 import './knowledge.css'
 import './visual-reference.css'
+import './uiMotion.css'
 import './deadlines.css'
+import './themes.css'
 import { liquidGlass } from './liquidGlass'
 import { setWallpaperDiagnostic } from './softglass/wallpaper'
 import { homeReminders } from './navigation'
 import { store } from './store'
 import { preferences } from './preferences'
 import { syncNativeReminders } from './nativeReminders'
+import { installMotionVariables } from './surfaceMotion'
+
+installMotionVariables(document.documentElement.style)
 
 watch(() => [store.tasks, preferences.systemNotifications], () => {
   syncNativeReminders(store.tasks, preferences.systemNotifications)
@@ -45,8 +49,8 @@ const router = createRouter({
     { path: '/library', component: KnowledgeWorkspace, props: { view: 'library' }, meta: { title: '知识库' } },
     { path: '/today', component: Dashboard, meta: { title: '任务概览' } },
     { path: '/tasks', component: Tasks, meta: { title: '任务' } },
-    { path: '/goals', component: Goals, meta: { title: '目标' } },
-    { path: '/planning', component: Planning, meta: { title: 'AI 规划' } },
+    { path: '/goals', component: Goals, meta: { title: '目标与规划' } },
+    { path: '/planning', redirect: to=>({path:'/goals',query:{...to.query,view:'planning'}}) },
     { path: '/schedule', component: Schedule, meta: { title: '日程' } },
     { path: '/reminders', component: Reminders, meta: { title: '提醒' } },
     { path: '/settings', component: Settings, meta: { title: '设置' } },

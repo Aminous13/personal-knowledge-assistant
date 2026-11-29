@@ -2,7 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { appearanceDraft, appearanceOpen, visibleAppearance } from '../appearance'
-import { NAlert, NInput, NModal } from 'naive-ui'
+import { NAlert, NModal } from 'naive-ui'
 import { ArrowUpRight, FileText, ListTodo, Search } from 'lucide-vue-next'
 import AppSidebar from './AppSidebar.vue'
 import AppearancePreview from './AppearancePreview.vue'
@@ -12,8 +12,10 @@ import { useGlassOverlays } from '../liquidGlass'
 import { setWorkspaceWallpaper } from '../softglass/wallpaper'
 import { knowledge } from '../knowledge'
 import { openTask, store } from '../store'
+import { useOverlayMotion } from '../overlayMotion'
 
 useGlassOverlays()
+useOverlayMotion()
 watch(() => visibleAppearance.value.wallpaper, setWorkspaceWallpaper, { immediate: true })
 const route = useRoute()
 const motion = ref('ka-tab')
@@ -65,8 +67,8 @@ onUnmounted(() => window.removeEventListener('keydown', onKey))
         </main>
       </div>
       <TaskDetailDrawer />
-      <NModal v-model:show="store.searchOpen" preset="card" title="快速搜索" class="ka-dialog ka-search-dialog">
-        <NInput v-model:value="query" placeholder="搜索资料或任务…" autofocus><template #prefix><Search :size="16" /></template></NInput>
+      <NModal transform-origin="mouse" v-model:show="store.searchOpen" preset="card" title="快速搜索" class="ka-dialog ka-search-dialog">
+        <div class="ka-form"><label>搜索内容<div class="ka-icon-field"><Search :size="16" aria-hidden="true" /><input v-model="query" class="ka-surface-input" aria-label="搜索资料或任务" placeholder="搜索资料或任务…" autofocus /></div></label></div>
         <div class="ka-quick-list">
           <RouterLink v-for="source in sourceResults" :key="source.id" :to="{ path: '/library', query: { source: source.id } }" @click="store.searchOpen = false">
             <FileText :size="16" /><span>{{ source.title }}</span><ArrowUpRight :size="15" />

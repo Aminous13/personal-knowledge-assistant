@@ -46,6 +46,11 @@ internal class KnowledgeWebAssets(private val assets: AssetManager) : WebViewCli
         private val packagedAsset = Regex("/assets/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*")
         private val mimeTypes = mapOf(
             "js" to "text/javascript",
+            "mjs" to "text/javascript",
+            "bcmap" to "application/octet-stream",
+            "pfb" to "application/octet-stream",
+            "ttf" to "font/ttf",
+            "wasm" to "application/wasm",
             "css" to "text/css",
             "json" to "application/json",
             "jpg" to "image/jpeg",
@@ -62,7 +67,7 @@ internal class KnowledgeWebAssets(private val assets: AssetManager) : WebViewCli
             "Content-Security-Policy" to "default-src 'none'; script-src 'self'; " +
                 "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; " +
                 "connect-src 'self'; frame-src 'none'; frame-ancestors 'none'; " +
-                "worker-src 'none'; base-uri 'none'; form-action 'none'",
+                "worker-src 'self'; base-uri 'none'; form-action 'none'",
         )
 
         fun isWorkspaceDocument(url: Uri): Boolean =

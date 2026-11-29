@@ -103,6 +103,24 @@
     "direct": false
   },
   {
+    "name": "@napi-rs/canvas",
+    "version": "0.1.100",
+    "license": "MIT",
+    "repository": "git+https://github.com/Brooooooklyn/canvas.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": false
+  },
+  {
+    "name": "@napi-rs/canvas-win32-x64-msvc",
+    "version": "0.1.100",
+    "license": "MIT",
+    "repository": "git+https://github.com/Brooooooklyn/canvas.git",
+    "noticeFiles": [],
+    "direct": false
+  },
+  {
     "name": "@rolldown/pluginutils",
     "version": "1.1.1",
     "license": "MIT",
@@ -732,6 +750,16 @@
       "LICENSE"
     ],
     "direct": false
+  },
+  {
+    "name": "pdfjs-dist",
+    "version": "5.7.284",
+    "license": "Apache-2.0",
+    "repository": "git+https://github.com/mozilla/pdf.js.git",
+    "noticeFiles": [
+      "LICENSE"
+    ],
+    "direct": true
   },
   {
     "name": "picocolors",

@@ -3,7 +3,7 @@ import os
 
 
 DEFAULT_MODEL = "qwen3.7-plus"
-MODEL_NAMES = ("qwen3.7-plus", "qwen3.7-max", "qwen3.7-flash")
+MODEL_NAMES = ("qwen3.7-plus", "qwen3.7-max", "qwen3.7-flash", "qwen3.8-flash")
 
 
 def default_database():

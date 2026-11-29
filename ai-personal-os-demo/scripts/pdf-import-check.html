@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>PDF 导入本地验证</title>
+<style>#load{position:fixed;z-index:9999;left:8px;top:8px}</style>
+<button id="load">导入三页测试 PDF</button><pre id="result">等待验证</pre><div id="app"></div>
+<script type="module">
+import {createApp,h,ref} from 'vue';
+import {NConfigProvider} from 'naive-ui';
+import Editor from '../src/components/KnowledgeEditor.vue';
+import {knowledge,findCitations} from '../src/knowledge.ts';
+import '../src/knowledge.css';import '../src/uiMotion.css';
+createApp({setup(){const show=ref(true);return()=>h(NConfigProvider,null,{default:()=>h(Editor,{
+  show:show.value,'onUpdate:show':value=>show.value=value,
+  onSaved:source=>{document.querySelector('#result').textContent=JSON.stringify({source,citations:findCitations('power',knowledge.sources)},null,2)}
+})})}}).mount('#app');
+document.querySelector('#load').onclick=async()=>{
+  const blob=await(await fetch('./fixtures/pdf-import-check.pdf')).blob();
+  const transfer=new DataTransfer();transfer.items.add(new File([blob],'import-check.pdf',{type:'application/pdf'}));
+  const input=document.querySelector('input[type=file]');input.files=transfer.files;input.dispatchEvent(new Event('change',{bubbles:true}));
+};
+</script></html>

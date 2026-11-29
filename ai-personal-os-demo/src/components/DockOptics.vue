@@ -4,7 +4,7 @@ import { visibleAppearance } from '../appearance'
 import { knowledgeLinks } from '../navigation'
 import NexioIcon from './NexioIcon.vue'
 
-const props = defineProps<{ position: number; active: boolean; pulling: boolean }>()
+const props = defineProps<{ position: number; active: boolean; pulling: boolean; selectedIndex: number }>()
 const ids = useId()
 const thumbWidth = computed(() => props.pulling ? 120 : 114)
 const thumbX = computed(() => 4 + 114 * props.position - (thumbWidth.value - 114) / 2)
@@ -48,7 +48,7 @@ onMounted(() => {
     <defs>
       <g :id="ids + '-icons'">
         <NexioIcon v-for="(link, index) in knowledgeLinks" :key="link.path" :name="link.icon"
-          :size="23" :x="49 + 114 * index" y="7" />
+          :size="23" :selected="index === selectedIndex" :x="49 + 114 * index" y="7" />
       </g>
       <clipPath :id="ids + '-clip'">
         <rect :x="thumbX" y="4" :width="thumbWidth" height="48" rx="24" />

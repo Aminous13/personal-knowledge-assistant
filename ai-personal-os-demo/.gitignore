@@ -1,3 +1,5 @@
 node_modules/
 dist/
+public/pdfjs/
+public/assets/pdfjs/
 *.log

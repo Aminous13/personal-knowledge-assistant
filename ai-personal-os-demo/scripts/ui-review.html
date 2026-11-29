@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Personal OS 界面审查</title><style>/* Expose the compact navigation menu for desktop keyboard verification. */.ka-topbar .ka-more-trigger{display:inline-flex}</style><div id="app"></div>
+<script type="module">
+// Isolated development origin: never overwrite the normal preview workspace.
+if(location.port!=='5180')throw Error('This review fixture requires the isolated development port 5180')
+const {seed,makeProposals}=await import('../src/data.ts');const {day}=await import('../src/domain.ts');
+const data=seed();data.tasks[0].date=day();data.tasks[0].dueTime='23:59';
+localStorage.setItem('personal-os-v1',JSON.stringify({...data,proposals:makeProposals(data.tasks),capacities:{}}));
+localStorage.setItem('personal-os-knowledge-v1',JSON.stringify({sources:[{id:'review-note',title:'审查用知识笔记',body:'先明确目标，再拆分任务。\n\n每天核对进展并调整日程。',kind:'笔记',category:'界面验证',updated:1}],history:[],dismissed:[]}));
+await import('../src/main.ts');
+</script></html>

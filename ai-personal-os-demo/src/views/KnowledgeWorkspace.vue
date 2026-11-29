@@ -1,23 +1,24 @@
 <script setup lang="ts">
 import { useWorkspaceGlass } from '../appearance'
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { NModal, useDialog, useMessage } from 'naive-ui'
+import { NSelect, NModal, useDialog, useMessage } from 'naive-ui'
 import {
   ArrowDownRight, ArrowRight, ArrowUp, ArrowUpRight, BookOpen, FileText,
   Check, ChevronDown, History, LibraryBig, Plus, Search, Settings2, Sparkles, Target, X,
 } from 'lucide-vue-next'
 import KnowledgeEditor from '../components/KnowledgeEditor.vue'
-import KnowledgeModelSettings from '../components/KnowledgeModelSettings.vue'
 import ReminderPanel from '../components/ReminderPanel.vue'
 import ImminentTasks from '../components/ImminentTasks.vue'
 import InlineExpansion from '../components/InlineExpansion.vue'
+import { rectangleFrame, SurfaceAnimator } from '../surfaceMotion'
 import { day } from '../domain'
-import { findCitations, knowledge, paragraphs, type Citation, type Source } from '../knowledge'
+import { findCitations, knowledge, sourceChunks, type Citation, type Source } from '../knowledge'
 import { askModel, modelAvailable, modelStatus as connections, readModelStatus } from '../knowledgeModel'
 import { combineCitations, forgetVectorIndex, hasVectorIndex, indexSource, semanticCitations } from '../knowledgeVectors'
 import { store } from '../store'
 import { preferences } from '../preferences'
+import { apiSettingsLocation } from '../navigation'
 
 const route = useRoute()
 const router = useRouter()
@@ -39,19 +40,28 @@ const scopeSearch = ref('')
 const scopeTrigger = ref<HTMLButtonElement>()
 const scopeSurface = ref<HTMLElement>()
 const scopeMorphing = ref(false)
-let scopeAnimation: Animation | undefined
-let scopeContentAnimation: Animation | undefined
+let scopeAnimator: SurfaceAnimator | undefined
+let scopeMotionElement: HTMLElement | undefined
+let scopeKeyboard = false
+function openScopeKeyboard() { scopeKeyboard = true; scopeOpen.value = true }
+function scopeKey(event: KeyboardEvent) {
+  if (event.key !== 'Tab' || !scopeSurface.value) return
+  const controls=Array.from(scopeSurface.value.querySelectorAll<HTMLElement>('input,button:not([disabled])'))
+  const first=controls[0],last=controls.at(-1)
+  if(event.shiftKey && document.activeElement===first){event.preventDefault();last?.focus()}
+  else if(!event.shiftKey && document.activeElement===last){event.preventDefault();first?.focus()}
+}
 const historyOpen = ref(false)
 const expandedCitation = ref<number | null>(null)
 const question = ref('')
 const currentId = ref('')
 const useModel = ref(modelAvailable && preferences.defaultAI)
 const asking = ref(false)
-const settingsOpen = ref(false)
+function openApiSettings(){sourceOpen.value=false;void router.push(apiSettingsLocation)}
 const indexingId = ref('')
 const indexProgress = ref('')
 const sourceIndexed = ref(false)
-const modelBusy = computed(() => asking.value || !!indexingId.value || settingsOpen.value)
+const modelBusy = computed(() => asking.value || !!indexingId.value)
 const modelStatus = ref({ id: '', message: '' })
 const planOpen = ref(false)
 const planGoal = ref('')
@@ -69,7 +79,8 @@ const planSources = computed(() => {
     .filter(id => knowledge.sources.some(source => source.id === id)))]
 })
 const activeSource = computed(() => knowledge.sources.find(source => source.id === activeSourceId.value))
-const activeParagraphs = computed(() => paragraphs(activeSource.value?.body ?? ''))
+const activeChunks = computed(() => activeSource.value ? sourceChunks(activeSource.value) : [])
+const activeParagraphs = computed(() => activeChunks.value.map(chunk => chunk.excerpt))
 const currentCitation = computed(() => activeCitation.value && activeParagraphs.value[activeCitation.value.paragraph - 1] === activeCitation.value.excerpt)
 const sorted = computed(() => [...knowledge.sources].sort((a, b) => b.updated - a.updated))
 const scopeLabel = computed(() => knowledge.sources.find(source => source.id === scope.value)?.title ?? '全部资料')
@@ -108,52 +119,23 @@ function positionScope(element: Element) {
   scopeMorphing.value = true
 }
 
-function cancelScopeAnimation() {
-  scopeAnimation?.cancel()
-  scopeContentAnimation?.cancel()
-}
-
+function cancelScopeAnimation() { scopeAnimator?.cancel() }
+function resetScopeAnimation() { scopeAnimator?.reset() }
+onBeforeUnmount(resetScopeAnimation)
 function morphScope(element: Element, done: () => void, opening: boolean) {
   const trigger = scopeTrigger.value
   if (!trigger || !(element instanceof HTMLElement)) { done(); return }
-  const origin = trigger.getBoundingClientRect()
-  const destination = element.getBoundingClientRect()
-  const triggerStyle = getComputedStyle(trigger)
-  const compact = {
-    left: origin.left + 'px', top: origin.top + 'px', width: origin.width + 'px',
-    height: origin.height + 'px', borderRadius: triggerStyle.borderRadius,
-    borderColor: triggerStyle.borderColor,
-    backgroundColor: triggerStyle.backgroundColor,
-    boxShadow: 'none',
-  }
-  const full = {
-    left: destination.left + 'px', top: destination.top + 'px', width: destination.width + 'px',
-    height: destination.height + 'px', borderRadius: '20px', borderColor: 'rgba(217, 236, 255, 0.25)',
-    backgroundColor: 'rgba(35, 50, 59, 0.81)',
-    boxShadow: 'inset 0 1px 0 rgba(255,255,255,.125), 0 14px 36px rgba(8,19,29,.31)',
-  }
-  cancelScopeAnimation()
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return }
-  const animation = element.animate(opening ? [compact, full] : [full, compact], {
-    duration: opening ? 320 : 240,
-    easing: opening ? 'cubic-bezier(.2,.75,.25,1)' : 'cubic-bezier(.36,.18,.3,.85)',
-    fill: 'both',
-  })
-  scopeAnimation = animation
-  const content = element.querySelector('.ka-scope-panel')
-  scopeContentAnimation = content?.animate(
-    opening ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }],
-    { duration: opening ? 180 : 100, delay: opening ? 110 : 0, fill: 'both' },
-  )
-  animation.finished.then(() => {
-    if (scopeAnimation !== animation) return
-    done()
-    cancelScopeAnimation()
-  }).catch(() => {})
+  if (scopeMotionElement !== element) { scopeAnimator?.reset(); scopeAnimator = new SurfaceAnimator(element); scopeMotionElement = element }
+  scopeAnimator!.cancel()
+  const compact = rectangleFrame(trigger.getBoundingClientRect(), getComputedStyle(trigger).borderRadius)
+  const full = rectangleFrame(element.getBoundingClientRect(), getComputedStyle(element).borderRadius)
+  const content = element.querySelector<HTMLElement>('.ka-scope-panel')
+  scopeAnimator!.play(compact, full, opening, content ? [content] : [], done)
 }
 
 watch(scopeOpen, (open, _, onCleanup) => {
   if (!open) return
+  if(scopeKeyboard)void nextTick(()=>{if(scopeOpen.value)scopeSurface.value?.querySelector('input')?.focus();scopeKeyboard=false})
   function onScroll(event: Event) {
     if (event.target instanceof Node && scopeSurface.value?.contains(event.target)) return
     closeScope()
@@ -271,7 +253,7 @@ async function ask(text = question.value) {
   } catch (error) {
     const code = error instanceof Error ? error.message : ''
     modelStatus.value.message = code === 'AI_CONFIGURATION_ERROR'
-      ? '请在「模型设置」配置问答 API Key。当前已保留原文检索结果。'
+      ? '请在设置 → API 与模型中配置问答 Key。当前已保留原文检索结果。'
       : code === 'AI_TIMEOUT'
         ? '百炼响应超时，当前已展示本地检索结果。'
         : 'AI 回答暂不可用，当前已展示本地检索结果。'
@@ -285,7 +267,7 @@ function startIndex(source: Source) {
   if (modelBusy.value || sourceIndexed.value) return
   if (connections.value?.embedding.source === 'missing') {
     sourceOpen.value = false
-    settingsOpen.value = true
+    openApiSettings()
     return
   }
   dialog.info({
@@ -305,7 +287,7 @@ async function buildIndex(source: Source) {
     const config = await readModelStatus()
     if (config.embedding.source === 'missing') {
       sourceOpen.value = false
-      settingsOpen.value = true
+      openApiSettings()
       message.info('先配置向量模型的 API Key。')
       return
     }
@@ -373,7 +355,7 @@ function savePlan() {
     decision: 'pending', applied: false,
   })
   planOpen.value = false
-  void router.push('/planning')
+  void router.push({path:'/goals',query:{goal:planGoal.value,view:'planning'}})
 }
 const glass = useWorkspaceGlass('panel')
 </script>
@@ -402,7 +384,7 @@ const glass = useWorkspaceGlass('panel')
             <div><h2>向知识库提问</h2><p>{{ useModel ? '根据相关原文生成带引用的回答' : '在本地资料中查找相关原文' }}</p></div>
             <button ref="scopeTrigger" class="ka-scope-trigger" :class="{ 'ka-scope-origin-hidden': scopeMorphing }" :aria-expanded="scopeOpen"
               aria-controls="knowledge-scope" :aria-label="'检索范围：' + scopeLabel" :title="scopeLabel"
-              @keydown.esc.stop="closeScope" @keydown.down.prevent="scopeSurface?.querySelector('input')?.focus()"
+              @keydown.esc.stop="closeScope" @keydown.down.prevent="openScopeKeyboard"
               @click="scopeOpen = !scopeOpen"><span>{{ scopeLabel }}</span><ChevronDown :size="14" /></button>
           </header>
           <Teleport to="body">
@@ -411,9 +393,9 @@ const glass = useWorkspaceGlass('panel')
               @enter="(element, done) => morphScope(element, done, true)"
               @leave="(element, done) => morphScope(element, done, false)"
               @enter-cancelled="cancelScopeAnimation" @leave-cancelled="cancelScopeAnimation"
-              @after-leave="scopeMorphing = false">
+              @after-leave="resetScopeAnimation(); scopeMorphing = false">
             <div v-if="scopeOpen" id="knowledge-scope" ref="scopeSurface" class="ka-scope-surface"
-              role="dialog" aria-label="检索范围" @keydown.esc.stop="closeScope">
+              role="dialog" aria-label="检索范围" @keydown="scopeKey" @keydown.esc.stop="closeScope">
               <div class="ka-scope-surface-head">
                 <button class="ka-scope-trigger" aria-label="收起检索范围" aria-expanded="true"
                   @click="closeScope"><span>{{ scopeLabel }}</span><ChevronDown :size="14" /></button>
@@ -440,7 +422,7 @@ const glass = useWorkspaceGlass('panel')
           </form>
           <div v-if="modelAvailable" class="ka-model-mode">
             <label><input v-model="useModel" type="checkbox" :disabled="asking" /> AI 问答</label>
-            <button type="button" class="ka-model-settings" :disabled="modelBusy" @click="settingsOpen = true"><Settings2 :size="14" /> 模型设置</button>
+            <button type="button" class="ka-model-settings" :disabled="modelBusy" @click="openApiSettings"><Settings2 :size="14" /> API 设置</button>
             <span v-if="useModel">已建索引的资料参与语义检索。问题和至多 4 段引用原文交给百炼生成回答。</span>
             <span v-if="indexingId" role="status">{{ indexProgress }}</span>
           </div>
@@ -461,12 +443,12 @@ const glass = useWorkspaceGlass('panel')
                         :aria-label="'查看引用 ' + number" @click="openSource(current.citations[number - 1].sourceId, current.citations[number - 1])">{{ number }}</button>
                     </p>
                   </div>
-                  <p v-else class="ka-model-status">这些片段不足以支持回答。你仍可查看相关原文。</p>
+                  <p v-else class="ka-model-status">模型未能依据本次检索片段生成回答。可展开下方引用核对内容，缩小资料范围后重新提问。</p>
                 </template>
                 <div v-for="(citation, index) in current.citations" :key="citation.sourceId + ':' + citation.paragraph" class="ka-citation">
                   <button class="ka-citation-toggle" :aria-expanded="expandedCitation === index"
                     :aria-controls="'citation-detail-' + index" @click="expandedCitation = expandedCitation === index ? null : index">
-                    <span><BookOpen :size="14" /> [{{ index + 1 }}] {{ citation.title }} · 片段 {{ citation.paragraph }}</span>
+                    <span><BookOpen :size="14" /> [{{ index + 1 }}] {{ citation.title }} · {{ citation.page ? '第 ' + citation.page + ' 页 · ' : '' }}片段 {{ citation.paragraph }}</span>
                     <ChevronDown :size="14" />
                   </button>
                   <InlineExpansion :id="'citation-preview-' + index" :open="expandedCitation !== index">
@@ -525,15 +507,14 @@ const glass = useWorkspaceGlass('panel')
     </section>
 
     <KnowledgeEditor v-model:show="editOpen" :source="editing" @saved="message.success('资料已保存')" />
-    <KnowledgeModelSettings v-if="modelAvailable" v-model:show="settingsOpen" />
 
-    <NModal v-model:show="sourceOpen" preset="card" :title="activeSource?.title ?? activeCitation?.title ?? '查看资料'" class="ka-dialog">
+    <NModal :internal-appear="true" transform-origin="mouse" v-model:show="sourceOpen" preset="card" :title="activeSource?.title ?? activeCitation?.title ?? '查看资料'" class="ka-dialog">
       <template v-if="activeSource">
         <p class="ka-source-meta">{{ activeSource.category }} · {{ activeSource.kind }}</p>
         <p v-if="activeCitation && !currentCitation" class="ka-error">资料已更新。原引用片段如下。</p>
         <blockquote v-if="activeCitation && !currentCitation">{{ activeCitation.excerpt }}</blockquote>
         <div class="ka-source-content">
-          <p v-for="(block, index) in activeParagraphs" :key="index" :class="{ 'ka-highlight': currentCitation && activeCitation?.paragraph === index + 1 }">{{ block }}</p>
+          <p v-for="(block, index) in activeParagraphs" :key="index" :class="{ 'ka-highlight': currentCitation && activeCitation?.paragraph === index + 1 }"><small v-if="activeChunks[index]?.page" class="ka-pdf-page">第 {{ activeChunks[index].page }} 页 · </small>{{ block }}</p>
         </div>
         <p v-if="indexingId === activeSource.id" class="ka-model-status" role="status">{{ indexProgress }}</p>
         <p v-else-if="sourceIndexed" class="ka-model-status">已建立向量索引</p>
@@ -547,9 +528,9 @@ const glass = useWorkspaceGlass('panel')
       <p v-else class="ka-empty">这份资料已删除。</p>
     </NModal>
 
-    <NModal v-model:show="planOpen" preset="card" title="转为规划草案" class="ka-dialog">
+    <NModal transform-origin="mouse" v-model:show="planOpen" preset="card" title="转为规划草案" class="ka-dialog">
       <form class="ka-form" @submit.prevent="savePlan">
-        <label>关联目标<select v-model="planGoal" required><option disabled value="">请选择目标</option><option v-for="goal in store.goals" :key="goal.id" :value="goal.id">{{ goal.name }}</option></select></label>
+        <label>关联目标<NSelect v-model:value="planGoal" aria-label="关联目标" placeholder="请选择目标" :options="store.goals.map(goal => ({label:goal.name,value:goal.id}))" /></label>
         <label>任务名称<input v-model="planTitle" required maxlength="100" /></label>
         <div class="ka-form-grid">
           <label>安排日期<input v-model="planDate" type="date" required /></label>
